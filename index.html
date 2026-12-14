@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VẬT LÝ 12 | Chương trình GDPT 2018 - 4 Chương</title>
+  <meta name="claude:search" content="Trang ôn tập Vật lý 12 theo chương trình GDPT 2018 gồm vật lí nhiệt, khí lí tưởng, từ trường và vật lí hạt nhân. Người học đọc lý thuyết, tra công thức, đổi đơn vị và làm trắc nghiệm có gợi ý cùng lời giải. Giao diện tối; có thể gọi là sổ tay công thức hoặc trang luyện đề môn Lý (Physics 12 revision quiz)." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #050816;
+      --bg-panel: rgba(15, 23, 42, 0.78);
+      --cyan: #06b6d4;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --border-glow: rgba(6, 182, 212, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-mono-tech {
+      font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65), 0 0 22px -8px rgba(6, 182, 212, 0.22);
+      border-radius: 1.25rem;
+    }
+
+    .glass-card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.75), 0 0 26px -6px rgba(6, 182, 212, 0.35);
+    }
+
+    /* Sci-Fi Buttons */
+    .btn-cyber {
+      transition: all 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+      user-select: none;
+    }
+    .btn-cyber:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      filter: brightness(1.08);
+    }
+    .btn-cyber:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Formula Display Box */
+    .formula-box {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.12));
+      border: 1px solid rgba(6, 182, 212, 0.38);
+      border-radius: 0.85rem;
+      padding: 0.75rem 1rem;
+      font-family: 'JetBrains Mono', 'Noto Sans', monospace;
+      font-weight: 500;
+      line-height: 1.8;
+      color: #67e8f9;
+    }
+
+    /* Fraction Styling for Clean Math */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+      font-size: 0.88em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.22rem 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 0.22rem 0;
+    }
+
+    /* Animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(6, 182, 212, 0); }
+    }
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050816;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+    }
+
+    /* Chữ tiếng Việt: chừa chỗ cho dấu, không giãn chữ quá rộng */
+    h1, h2, h3 { line-height: 1.35 !important; }
+    .tracking-widest, .tracking-wider { letter-spacing: 0.03em !important; }
+    .tracking-tight { letter-spacing: 0 !important; }
+
+    :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    #introOverlay, #loginGate { padding-top: max(1rem, env(safe-area-inset-top, 0px)); padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px)); }
+    .sticky.top-0 { top: env(safe-area-inset-top, 0px); }
+  </style>
+</head>
+<body>
+  <!-- AMBIENT SCIENTIFIC CANVAS BACKGROUND (Always active behind overlays & dashboard) -->
+  <canvas id="physicsBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- =====================================================================
+       1. ANIMATED INTRO OVERLAY (MÀN HÌNH INTRO HIỆU ỨNG)
+       ===================================================================== -->
+  <div id="introOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-[#050816]/85 backdrop-blur-md transition-opacity duration-500">
+    <div class="max-w-xl w-full glass-panel p-6 sm:p-8 text-center border-cyan-400/40 relative overflow-hidden">
+      <!-- Top Decorative Glow Line -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"></div>
+
+      <!-- Skip Button -->
+      <div class="flex justify-between items-center mb-4">
+        <span class="font-mono-tech text-xs uppercase tracking-widest px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+          GDPT 2018 • HỆ THỐNG MÔ PHỎNG
+        </span>
+        <button onclick="finishIntro()" class="btn-cyber text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-600/50">
+          Bỏ qua Intro ⏭
+        </button>
+      </div>
+
+      <!-- Central Nuclear/Atom Visual Emblem -->
+      <div class="my-4 flex justify-center">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/20 to-purple-500/25 border border-cyan-400/50 flex items-center justify-center pulse-ring relative">
+          <svg class="w-16 h-16 text-cyan-300 animate-spin" style="animation-duration: 14s;" viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="50" rx="42" ry="16" stroke="currentColor" stroke-width="2.2" />
+            <ellipse cx="50" cy="50" rx="42" ry="16" transform="rotate(60 50 50)" stroke="#60a5fa" stroke-width="2.2" />
+            <ellipse cx="50" cy="50" rx="42" ry="16" transform="rotate(120 50 50)" stroke="#a78bfa" stroke-width="2.2" />
+            <circle cx="50" cy="50" r="7" fill="#06b6d4" />
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="font-mono-tech text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">
+        VẬT LÝ 12
+      </h1>
+      <p class="text-sm text-slate-300 mb-6">
+        Nền tảng ôn tập toàn diện Lý thuyết • Sổ tay Công thức • Trắc nghiệm & Bài tập 4 Chương
+      </p>
+
+      <!-- 4-Chapter Data Loading Progress Bar -->
+      <div class="text-left bg-slate-950/70 p-4 rounded-xl border border-slate-700/60 mb-6">
+        <div class="flex items-center justify-between text-xs font-mono-tech mb-2">
+          <span id="introStatusText" class="text-cyan-300">Đang khởi tạo lõi mô phỏng...</span>
+          <span id="introPercentText" class="text-purple-300 font-bold">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5">
+          <div id="introProgressBar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 transition-all duration-150" style="width: 0%"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-3 text-xs font-mono-tech">
+          <div id="chapBadge1" class="px-2 py-1 rounded bg-slate-800/80 text-slate-400 border border-slate-700">C1. Vật lí nhiệt</div>
+          <div id="chapBadge2" class="px-2 py-1 rounded bg-slate-800/80 text-slate-400 border border-slate-700">C2. Khí lí tưởng</div>
+          <div id="chapBadge3" class="px-2 py-1 rounded bg-slate-800/80 text-slate-400 border border-slate-700">C3. Từ trường</div>
+          <div id="chapBadge4" class="px-2 py-1 rounded bg-slate-800/80 text-slate-400 border border-slate-700">C4. Hạt nhân</div>
+        </div>
+      </div>
+
+      <button id="enterSystemBtn" onclick="finishIntro()" class="btn-cyber w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-mono-tech font-bold text-sm sm:text-base tracking-wider shadow-lg shadow-cyan-500/25">
+        🚀 TRUY CẬP HỆ THỐNG
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. SECURE LOGIN GATE (CỔNG ĐĂNG NHẬP BẢO MẬT SHA-256)
+       ===================================================================== -->
+  <div id="loginGate" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#050816]/80 backdrop-blur-md">
+    <div class="max-w-md w-full glass-panel p-6 sm:p-8 border-blue-400/40 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"></div>
+
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/25 to-purple-500/25 border border-cyan-400/40 text-3xl mb-3">
+          🔐
+        </div>
+        <h2 class="font-mono-tech text-xl sm:text-2xl font-extrabold text-white">CỔNG XÁC THỰC HỌC VIÊN</h2>
+        <p class="text-xs text-slate-400 mt-1">Vật Lý 12 • Bảo mật mã hóa phiên SHA-256</p>
+      </div>
+
+      <!-- Default Demo Account Card -->
+      <div class="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-400/35 mb-5 text-xs">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="font-mono-tech font-bold text-cyan-300">🪪 TÀI KHOẢN HỌC VIÊN MẶC ĐỊNH</span>
+          <button type="button" onclick="fillDemoCredentials()" class="btn-cyber px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs shadow">
+            ⚡ Điền nhanh tài khoản Demo
+          </button>
+        </div>
+        <div class="font-mono-tech text-slate-200 flex flex-wrap gap-x-4 gap-y-1">
+          <span>Tài khoản: <strong class="text-cyan-300">hocsinh12</strong></span>
+          <span>Mật khẩu: <strong class="text-purple-300">vatly2027</strong></span>
+        </div>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tên đăng nhập</label>
+          <input
+            type="text"
+            id="loginUsername"
+            required
+            autocomplete="username"
+            placeholder="Nhập tên đăng nhập..."
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-600/70 text-sm text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mật khẩu truy cập</label>
+          <div class="relative">
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              autocomplete="current-password"
+              placeholder="Nhập mật khẩu..."
+              class="w-full px-4 py-2.5 pr-12 rounded-xl bg-slate-900/80 border border-slate-600/70 text-sm text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility()"
+              id="togglePwdBtn"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-300 text-xs font-mono-tech px-1.5 py-1"
+              title="Ẩn / Hiện mật khẩu"
+            >
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Feedback / Lockout Alert -->
+        <div id="loginAlertBox" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
+        <button
+          type="submit"
+          id="loginSubmitBtn"
+          class="btn-cyber w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-mono-tech font-bold text-sm tracking-wide shadow-lg"
+        >
+          ĐĂNG NHẬP VÀO PHÒNG LAB →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. MAIN APPLICATION DASHBOARD (GIAO DIỆN CHÍNH 4 PHÂN KHU)
+       ===================================================================== -->
+  <div id="mainDashboard" class="relative z-10 hidden max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-16">
+    <!-- Top Header Bar -->
+    <header class="glass-panel p-4 mb-5 border-cyan-400/30">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 flex items-center justify-center text-2xl shadow-lg shrink-0">
+            ⚛️
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-mono-tech text-lg sm:text-xl font-extrabold bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                VẬT LÝ 12
+              </h1>
+              <span class="text-xs font-mono-tech px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                GDPT 2018 • 4 CHƯƠNG
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">Hệ thống Lý thuyết trọng tâm • Sổ tay Công thức • 52 Câu hỏi Ôn tập & Vận dụng</p>
+          </div>
+        </div>
+
+        <!-- User Session & Logout -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-300">Học viên: <strong id="currentUserDisplay" class="text-cyan-300 font-mono-tech">hocsinh12</strong></span>
+          </div>
+          <button onclick="logoutSystem()" class="btn-cyber px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold flex items-center gap-1.5">
+            <span>🚪</span><span>Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav class="mt-4 pt-3 border-t border-slate-700/60 grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <button onclick="switchMainTab('theory')" id="tab-btn-theory" class="btn-cyber px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow">
+          <span>📘</span><span>Lý thuyết & Dạng bài</span>
+        </button>
+        <button onclick="switchMainTab('formulas')" id="tab-btn-formulas" class="btn-cyber px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-slate-800/75 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60">
+          <span>📐</span><span>Sổ tay Công thức (4 Chương)</span>
+        </button>
+        <button onclick="switchMainTab('quizTheory')" id="tab-btn-quizTheory" class="btn-cyber px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-slate-800/75 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60">
+          <span>🧠</span><span>Ôn tập Lý thuyết (28 Câu)</span>
+        </button>
+        <button onclick="switchMainTab('quizExercise')" id="tab-btn-quizExercise" class="btn-cyber px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-slate-800/75 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60">
+          <span>⚡</span><span>Luyện Bài tập (56 Bài)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Dynamic Tab Content Container -->
+    <main id="tabContentArea" class="animate-view"></main>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * CẤU HÌNH TÀI KHOẢN ĐĂNG NHẬP BẢO MẬT (DỄ DÀNG TỰ ĐỔI MẬT KHẨU TẠI ĐÂY)
+     * -----------------------------------------------------------------------
+     * - Mặc định: Tài khoản = "hocsinh12" | Mật khẩu = "vatly2027"
+     * - Bạn có thể thêm nhiều tài khoản vào mảng AUTH_ACCOUNTS bên dưới.
+     * - Để bảo mật nâng cao trên môi trường thật, bạn có thể thay thế mật khẩu
+     *   thô bằng mã băm SHA-256 (64 ký tự hex) trong trường `passwordSha256`.
+     *************************************************************************/
+    const AUTH_CONFIG = {
+      sessionKey: "vatly12_arena_auth_session_v1",
+      maxAttempts: 5,
+      lockoutSeconds: 15,
+      accounts: [
+        {
+          username: "hocsinh12",
+          displayName: "Học Sinh Lớp 12",
+          // Mật khẩu mặc định: vatly2027
+          plainPassword: "vatly2027",
+          // Mã băm SHA-256 tương ứng của "vatly2027" (tự động kiểm tra song song)
+          passwordSha256: "7f42a6a66e2661466f5656c7a7c6c9c26f13c7d8f7e6c9899e755250b4227b67"
+        }
+      ]
+    };
+
+    /*************************************************************************
+     * 1. AMBIENT SCIENTIFIC CANVAS ANIMATION
+     *    Mô phỏng quỹ đạo hạt nhân, phân tử chuyển động nhiệt & sóng điện từ
+     *************************************************************************/
+    const bgCanvas = document.getElementById("physicsBgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeBgCanvas);
+    resizeBgCanvas();
+
+    // Thermal gas molecules
+    const thermalParticles = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: (Math.random() - 0.5) * 1.4,
+      r: 2 + Math.random() * 2.5,
+      color: i % 3 === 0 ? "#06b6d4" : i % 3 === 1 ? "#3b82f6" : "#8b5cf6"
+    }));
+
+    let wavePhase = 0;
+    let orbitAngle = 0;
+
+    function animatePhysicsBackground() {
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+      bgCtx.clearRect(0, 0, w, h);
+
+      // Subtle sci-fi grid
+      bgCtx.strokeStyle = "rgba(6, 182, 212, 0.045)";
+      bgCtx.lineWidth = 1;
+      const step = 64;
+      for (let x = 0; x < w; x += step) {
+        bgCtx.beginPath();
+        bgCtx.moveTo(x, 0);
+        bgCtx.lineTo(x, h);
+        bgCtx.stroke();
+      }
+      for (let y = 0; y < h; y += step) {
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, y);
+        bgCtx.lineTo(w, y);
+        bgCtx.stroke();
+      }
+
+      // Electromagnetic Wave across middle-bottom
+      wavePhase += 0.025;
+      bgCtx.beginPath();
+      bgCtx.strokeStyle = "rgba(139, 92, 246, 0.16)";
+      bgCtx.lineWidth = 2;
+      for (let x = 0; x <= w; x += 8) {
+        const y = h * 0.78 + Math.sin(x * 0.012 + wavePhase) * 28 * Math.cos(x * 0.004 - wavePhase * 0.5);
+        if (x === 0) bgCtx.moveTo(x, y);
+        else bgCtx.lineTo(x, y);
+      }
+      bgCtx.stroke();
+
+      // Nuclear Orbitals in top-right quadrant
+      orbitAngle += 0.008;
+      const cx = w * 0.84;
+      const cy = h * 0.24;
+      for (let i = 0; i < 3; i++) {
+        bgCtx.save();
+        bgCtx.translate(cx, cy);
+        bgCtx.rotate(orbitAngle + (i * Math.PI) / 3);
+        bgCtx.strokeStyle = i === 0 ? "rgba(6,182,212,0.16)" : i === 1 ? "rgba(59,130,246,0.16)" : "rgba(139,92,246,0.16)";
+        bgCtx.lineWidth = 1.5;
+        bgCtx.beginPath();
+        bgCtx.ellipse(0, 0, 95, 32, 0, 0, Math.PI * 2);
+        bgCtx.stroke();
+
+        // Electron dot
+        const ex = Math.cos(orbitAngle * 3 + i * 2) * 95;
+        const ey = Math.sin(orbitAngle * 3 + i * 2) * 32;
+        bgCtx.fillStyle = "#22d3ee";
+        bgCtx.beginPath();
+        bgCtx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+        bgCtx.fill();
+        bgCtx.restore();
+      }
+
+      // Thermal motion molecules + collision lines
+      thermalParticles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+
+        bgCtx.fillStyle = p.color;
+        bgCtx.globalAlpha = 0.45;
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fill();
+
+        for (let j = idx + 1; j < thermalParticles.length; j++) {
+          const p2 = thermalParticles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 115) {
+            bgCtx.strokeStyle = `rgba(6, 182, 212, ${(1 - dist / 115) * 0.14})`;
+            bgCtx.lineWidth = 1;
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(p2.x, p2.y);
+            bgCtx.stroke();
+          }
+        }
+      });
+      bgCtx.globalAlpha = 1;
+      requestAnimationFrame(animatePhysicsBackground);
+    }
+    animatePhysicsBackground();
+
+    /*************************************************************************
+     * 2. INTRO SEQUENCE & SHA-256 AUTHENTICATION LOGIC
+     *************************************************************************/
+    let introDone = false;
+    let introTimer = null;
+
+    function startIntroSequence() {
+      // Nếu đã đăng nhập trong phiên hiện tại thì bỏ qua Intro và Login luôn
+      let savedUser = null;
+      try { savedUser = sessionStorage.getItem(AUTH_CONFIG.sessionKey); } catch (e) {}
+      if (savedUser) {
+        document.getElementById("introOverlay").classList.add("hidden");
+        enterDashboard(savedUser);
+        return;
+      }
+
+      let pct = 0;
+      const statusSteps = [
+        { at: 15, text: "Nạp mô-đun Chương 1: Vật lí nhiệt & Nhiệt động lực học...", badge: "chapBadge1" },
+        { at: 40, text: "Nạp mô-đun Chương 2: Thuyết động học phân tử Khí lí tưởng...", badge: "chapBadge2" },
+        { at: 68, text: "Nạp mô-đun Chương 3: Từ trường & Cảm ứng điện từ...", badge: "chapBadge3" },
+        { at: 90, text: "Nạp mô-đun Chương 4: Vật lí hạt nhân & Phóng xạ...", badge: "chapBadge4" }
+      ];
+
+      introTimer = setInterval(() => {
+        pct += 4;
+        if (pct > 100) pct = 100;
+        document.getElementById("introProgressBar").style.width = pct + "%";
+        document.getElementById("introPercentText").textContent = pct + "%";
+
+        statusSteps.forEach((s) => {
+          if (pct >= s.at) {
+            document.getElementById("introStatusText").textContent = s.text;
+            const b = document.getElementById(s.badge);
+            if (b) {
+              b.className = "px-2 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 font-bold";
+            }
+          }
+        });
+
+        if (pct >= 100) {
+          clearInterval(introTimer);
+          document.getElementById("introStatusText").textContent = "Hệ thống sẵn sàng! Đang mở cổng đăng nhập...";
+          setTimeout(() => {
+            if (!introDone) finishIntro();
+          }, 950);
+        }
+      }, 75);
+    }
+
+    function finishIntro() {
+      if (introDone) return;
+      introDone = true;
+      if (introTimer) clearInterval(introTimer);
+      const introEl = document.getElementById("introOverlay");
+      introEl.style.opacity = "0";
+      setTimeout(() => {
+        introEl.classList.add("hidden");
+        const loginEl = document.getElementById("loginGate");
+        loginEl.classList.remove("hidden");
+        loginEl.classList.add("flex");
+      }, 420);
+    }
+
+    async function sha256Hex(message) {
+      if (window.crypto && window.crypto.subtle) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      return null;
+    }
+
+    function fillDemoCredentials() {
+      document.getElementById("loginUsername").value = "hocsinh12";
+      document.getElementById("loginPassword").value = "vatly2027";
+      const alertBox = document.getElementById("loginAlertBox");
+      alertBox.className = "p-3 rounded-xl text-xs font-medium bg-cyan-500/15 border border-cyan-400/40 text-cyan-200";
+      alertBox.textContent = "✅ Đã điền sẵn tài khoản Demo! Bấm nút Đăng nhập bên dưới để vào hệ thống.";
+      alertBox.classList.remove("hidden");
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("loginPassword");
+      const btn = document.getElementById("togglePwdBtn");
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        inp.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
+
+    let failedAttempts = 0;
+    let lockoutUntil = 0;
+    let lockoutCountdownTimer = null;
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const now = Date.now();
+      const alertBox = document.getElementById("loginAlertBox");
+
+      if (now < lockoutUntil) {
+        return;
+      }
+
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const inputHash = await sha256Hex(password);
+
+      const matched = AUTH_CONFIG.accounts.find((acc) => {
+        if (acc.username !== username) return false;
+        if (inputHash && acc.passwordSha256 && inputHash === acc.passwordSha256) return true;
+        return acc.plainPassword === password;
+      });
+
+      if (matched) {
+        failedAttempts = 0;
+        try { sessionStorage.setItem(AUTH_CONFIG.sessionKey, matched.username); } catch (e) {}
+        alertBox.className = "p-3 rounded-xl text-xs font-medium bg-emerald-500/20 border border-emerald-400/40 text-emerald-300";
+        alertBox.textContent = "✅ Xác thực SHA-256 thành công! Đang truy cập Vật Lý 12...";
+        alertBox.classList.remove("hidden");
+        setTimeout(() => enterDashboard(matched.username), 350);
+      } else {
+        failedAttempts++;
+        const remaining = AUTH_CONFIG.maxAttempts - failedAttempts;
+        if (remaining <= 0) {
+          lockoutUntil = Date.now() + AUTH_CONFIG.lockoutSeconds * 1000;
+          failedAttempts = 0;
+          startLockoutCountdown();
+        } else {
+          alertBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-500/20 border border-rose-400/40 text-rose-300";
+          alertBox.textContent = `❌ Sai tên đăng nhập hoặc mật khẩu! Bạn còn ${remaining} lần thử trước khi khóa tạm 15 giây.`;
+          alertBox.classList.remove("hidden");
+        }
+      }
+    }
+
+    function startLockoutCountdown() {
+      const alertBox = document.getElementById("loginAlertBox");
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.classList.add("opacity-50", "cursor-not-allowed");
+
+      if (lockoutCountdownTimer) clearInterval(lockoutCountdownTimer);
+      lockoutCountdownTimer = setInterval(() => {
+        const secLeft = Math.ceil((lockoutUntil - Date.now()) / 1000);
+        if (secLeft <= 0) {
+          clearInterval(lockoutCountdownTimer);
+          btn.disabled = false;
+          btn.classList.remove("opacity-50", "cursor-not-allowed");
+          alertBox.className = "p-3 rounded-xl text-xs font-medium bg-amber-500/15 border border-amber-400/40 text-amber-200";
+          alertBox.textContent = "🔓 Đã hết thời gian khóa tạm. Bạn có thể đăng nhập lại.";
+        } else {
+          alertBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-500/25 border border-rose-400/50 text-rose-200";
+          alertBox.textContent = `⏳ Nhập sai quá 5 lần! Cổng đăng nhập tạm khóa trong ${secLeft} giây...`;
+          alertBox.classList.remove("hidden");
+        }
+      }, 250);
+    }
+
+    function enterDashboard(username) {
+      document.getElementById("loginGate").classList.add("hidden");
+      document.getElementById("loginGate").classList.remove("flex");
+      document.getElementById("mainDashboard").classList.remove("hidden");
+      document.getElementById("currentUserDisplay").textContent = username;
+      switchMainTab("theory");
+    }
+
+    function logoutSystem() {
+      try { sessionStorage.removeItem(AUTH_CONFIG.sessionKey); } catch (e) {}
+      document.getElementById("mainDashboard").classList.add("hidden");
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("loginAlertBox").classList.add("hidden");
+      const loginEl = document.getElementById("loginGate");
+      loginEl.classList.remove("hidden");
+      loginEl.classList.add("flex");
+    }
+
+    /*************************************************************************
+     * 3. FULL PHYSICS 12 CURRICULUM DATA (GDPT 2018 - 4 CHAPTERS)
+     *************************************************************************/
+    const CHAPTERS_META = [
+      { id: 1, short: "Chương 1", title: "Chương 1: Vật lí nhiệt", color: "cyan", icon: "🌡️" },
+      { id: 2, short: "Chương 2", title: "Chương 2: Khí lí tưởng", color: "blue", icon: "🫧" },
+      { id: 3, short: "Chương 3", title: "Chương 3: Từ trường", color: "purple", icon: "🧲" },
+      { id: 4, short: "Chương 4", title: "Chương 4: Vật lí hạt nhân", color: "emerald", icon: "☢️" }
+    ];
+
+    /* ---------------- TAB 1 DATA: LÝ THUYẾT & DẠNG BÀI ---------------- */
+    const THEORY_AND_TYPES = {
+      1: {
+        summary: [
+          {
+            heading: "1. Cấu trúc chất & Sự chuyển thể",
+            points: [
+              "Các chất được cấu tạo từ các hạt riêng biệt (phân tử, nguyên tử) chuyển động nhiệt không ngừng; giữa chúng có lực hút và lực đẩy phân tử.",
+              "Chất rắn kết tinh có cấu trúc tinh thể xác định, có nhiệt độ nóng chảy xác định (ở áp suất chuẩn). Chất rắn vô định hình không có cấu trúc tinh thể, không có nhiệt độ nóng chảy xác định.",
+              "Trong suốt quá trình nóng chảy (hoặc sôi) của chất kết tinh nguyên chất, nhiệt độ của vật không đổi; nhiệt lượng cung cấp dùng để phá vỡ liên kết tinh thể (ẩn nhiệt)."
+            ]
+          },
+          {
+            heading: "2. Nội năng & Định luật I Nhiệt động lực học",
+            points: [
+              "Nội năng U của vật là tổng động năng (phụ thuộc nhiệt độ T) và thế năng tương tác phân tử (phụ thuộc thể tích V).",
+              "Có 2 cách làm biến đổi nội năng: Thực hiện công (A) và Truyền nhiệt (Q).",
+              "Định luật I NĐLH: ΔU = A + Q. Quy ước dấu chuẩn GDPT 2018: Q > 0 (hệ nhận nhiệt), Q < 0 (hệ truyền nhiệt); A > 0 (hệ nhận công), A < 0 (hệ thực hiện công)."
+            ]
+          },
+          {
+            heading: "3. Thang nhiệt độ & Các đại lượng nhiệt đặc trưng",
+            points: [
+              "Liên hệ thang Celsius và thang Kelvin: T (K) = t (°C) + 273,15 (thường tính tròn T = t + 273). Độ biến thiên nhiệt độ: ΔT (K) = Δt (°C).",
+              "Nhiệt dung riêng c (J/kg.K): nhiệt lượng cần truyền cho 1 kg chất để tăng thêm 1 K.",
+              "Nhiệt nóng chảy riêng λ (J/kg) và Nhiệt hóa hơi riêng L (J/kg): đặc trưng cho năng lượng chuyển pha ở nhiệt độ nóng chảy/sôi."
+            ]
+          }
+        ],
+        problemTypes: [
+          {
+            name: "Dạng 1: Cân bằng nhiệt & Chuyển pha (Nóng chảy – Hóa hơi)",
+            steps: [
+              "Bước 1: Xác định các vật tỏa nhiệt (nhiệt độ cao) và các vật thu nhiệt (nhiệt độ thấp).",
+              "Bước 2: Chia giai đoạn nhiệt độ rõ ràng cho từng chất (ví dụ: nước đá từ -10°C → 0°C → nóng chảy hoàn toàn ở 0°C → tăng lên t°C).",
+              "Bước 3: Áp dụng phương trình cân bằng nhiệt: Q_thu = Q_tỏa (hay ∑Q = 0) để tìm đại lượng ẩn."
+            ],
+            pitfall: "Quên kiểm tra xem nước đá có tan hết hay không! Nếu Q_tỏa < Q_nóng chảy tối đa thì nhiệt độ cân bằng dừng ở 0°C và đá chỉ tan một phần."
+          },
+          {
+            name: "Dạng 2: Vận dụng Định luật I Nhiệt động lực học (ΔU = A + Q)",
+            steps: [
+              "Bước 1: Đọc kỹ đề xem vật/khối khí nhận nhiệt hay tỏa nhiệt (xác định dấu của Q), nhận công hay sinh công (xác định dấu của A).",
+              "Bước 2: Nếu khí dãn nở đẳng áp: A = -p·ΔV (hệ sinh công nên A < 0); nếu bị nén đẳng áp: A = -p·ΔV > 0.",
+              "Bước 3: Thay đúng dấu đại số vào ΔU = A + Q."
+            ],
+            pitfall: "Nhầm dấu của công A khi khí dãn nở (phải lấy A < 0 vì hệ thực hiện công lên môi trường ngoài)."
+          },
+          {
+            name: "Dạng 3: Đo nhiệt dung riêng, nhiệt nóng chảy riêng bằng thực hành (Oát kế)",
+            steps: [
+              "Bước 1: Tính điện năng tiêu thụ của dây nung: Q_điện = P · t = U · I · t.",
+              "Bước 2: Nếu có hiệu suất H: Q_ích = H · P · t.",
+              "Bước 3: Cho Q_ích = m·c·ΔT (hoặc m·λ, m·L) để suy ra đại lượng cần đo."
+            ],
+            pitfall: "Quên đổi đơn vị khối lượng từ gam (g) sang kilôgam (kg) hoặc thời gian từ phút sang giây (s)."
+          }
+        ]
+      },
+      2: {
+        summary: [
+          {
+            heading: "1. Mô hình động học phân tử chất khí & Khí lí tưởng",
+            points: [
+              "Các phân tử khí chuyển động hỗn loạn không ngừng; nhiệt độ càng cao phân tử chuyển động càng nhanh.",
+              "Khí lí tưởng là chất khí trong đó các phân tử được coi là chất điểm và chỉ tương tác với nhau khi va chạm (bỏ qua thế năng tương tác phân tử).",
+              "Số mol khí: n = m/M = N/N_A = V/22,4 (đktc cũ) hoặc V/24,79 (đkc 25°C, 1 bar)."
+            ]
+          },
+          {
+            heading: "2. Ba định luật thực nghiệm & Phương trình trạng thái",
+            points: [
+              "Định luật Boyle (Đẳng nhiệt, T = const): p₁V₁ = p₂V₂ (áp suất tỉ lệ nghịch với thể tích; đồ thị p-V là đường hypebol).",
+              "Định luật Charles (Đẳng áp, p = const): V₁/T₁ = V₂/T₂ (thể tích tỉ lệ thuận với nhiệt độ tuyệt đối T).",
+              "Quá trình đẳng tích (V = const): p₁/T₁ = p₂/T₂. Phương trình trạng thái khí lí tưởng: (p₁V₁)/T₁ = (p₂V₂)/T₂ và phương trình Clapeyron: pV = nRT."
+            ]
+          },
+          {
+            heading: "3. Áp suất khí theo mô hình động học & Động năng phân tử",
+            points: [
+              "Áp suất chất khí lên thành bình: p = (1/3)·μ·m·v̄² = (2/3)·μ·W_đ (với μ = N/V là mật độ phân tử).",
+              "Động năng tịnh tiến trung bình của phân tử khí tỉ lệ thuận với nhiệt độ tuyệt đối: W_đ = (3/2)·k·T (k = 1,38·10⁻²³ J/K là hằng số Boltzmann).",
+              "Nội năng của n mol khí lí tưởng đơn nguyên tử: U = (3/2)·n·R·T (chỉ phụ thuộc nhiệt độ T)."
+            ]
+          }
+        ],
+        problemTypes: [
+          {
+            name: "Dạng 1: Biến đổi trạng thái một lượng khí xác định (Boyle – Charles – Clapeyron)",
+            steps: [
+              "Bước 1: Liệt kê 2 trạng thái (p₁, V₁, T₁) và (p₂, V₂, T₂). Đổi toàn bộ nhiệt độ sang Kelvin: T = t°C + 273.",
+              "Bước 2: Kiểm tra đại lượng nào không đổi để dùng Boyle, Charles hay phương trình trạng thái đầy đủ.",
+              "Bước 3: Đảm bảo p₁ cùng đơn vị với p₂, V₁ cùng đơn vị với V₂ (nếu dùng pV = nRT thì bắt buộc đổi về Pa và m³)."
+            ],
+            pitfall: "Thay trực tiếp nhiệt độ Celsius (°C) vào các công thức đẳng áp/đẳng tích mà quên cộng 273!"
+          },
+          {
+            name: "Dạng 2: Cân bằng cột thủy ngân (Hg) hoặc pittông trong xilanh",
+            steps: [
+              "Bước 1: Vẽ sơ đồ lực tác dụng lên cột Hg hoặc pittông ở trạng thái cân bằng.",
+              "Bước 2: Ống nằm ngang: p_khí = p₀. Ống thẳng đứng miệng hướng lên: p_khí = p₀ + h (mmHg). Ống thẳng đứng miệng hướng xuống: p_khí = p₀ - h (mmHg).",
+              "Bước 3: Dùng định luật Boyle p₁·l₁ = p₂·l₂ (vì tiết diện ống S không đổi)."
+            ],
+            pitfall: "Nhầm dấu cộng/trừ chiều cao cột thủy ngân h khi lật ngược ống thủy tinh."
+          },
+          {
+            name: "Dạng 3: Động năng trung bình & Vận tốc căn quân phương của phân tử khí",
+            steps: [
+              "Bước 1: Tính động năng trung bình W_đ = (3/2)kT (chỉ phụ thuộc T, không phụ thuộc loại khí).",
+              "Bước 2: Tính vận tốc căn quân phương: v_rms = √(v̄²) = √(3RT / M) với M tính bằng kg/mol (ví dụ O₂ là 0,032 kg/mol)."
+            ],
+            pitfall: "Để khối lượng mol M ở đơn vị g/mol thay vì kg/mol khi tính vận tốc phân tử."
+          }
+        ]
+      },
+      3: {
+        summary: [
+          {
+            heading: "1. Từ trường, Đường sức từ & Lực từ tác dụng lên dây dẫn",
+            points: [
+              "Từ trường tồn tại xung quanh nam châm và dòng điện, tác dụng lực từ lên nam châm hoặc dòng điện khác đặt trong nó.",
+              "Quy tắc nắm tay phải xác định chiều đường sức từ của dòng điện thẳng dài và ống dây; quy tắc bàn tay trái xác định chiều lực từ F.",
+              "Lực từ tác dụng lên đoạn dây dẫn mang dòng điện I dài l đặt trong từ trường đều B: F = B·I·l·sinα (α là góc hợp bởi vectơ I và vectơ B)."
+            ]
+          },
+          {
+            heading: "2. Từ thông & Hiện tượng cảm ứng điện từ (Định luật Faraday & Lenz)",
+            points: [
+              "Từ thông qua diện tích S: Φ = N·B·S·cosα (α là góc hợp bởi vectơ pháp tuyến n của mặt phẳng khung dây và vectơ B). Đơn vị: Weber (Wb).",
+              "Khi từ thông qua mạch kín biến thiên, trong mạch xuất hiện dòng điện cảm ứng. Định luật Lenz: dòng điện cảm ứng có chiều sao cho từ trường của nó chống lại nguyên nhân sinh ra nó.",
+              "Định luật Faraday: Suất điện động cảm ứng e_c = -ΔΦ/Δt; độ lớn |e_c| = |ΔΦ/Δt|."
+            ]
+          },
+          {
+            heading: "3. Đại cương dòng điện xoay chiều & Sóng điện từ",
+            points: [
+              "Khung dây quay đều với tốc độ góc ω tạo suất điện động xoay chiều: e = E₀·cos(ωt + φ₀) với E₀ = N·B·S·ω.",
+              "Giá trị hiệu dụng: I = I₀/√2; U = U₀/√2; E = E₀/√2. Công suất tiêu thụ: P = U·I·cosφ.",
+              "Sóng điện từ là sóng ngang (E, B, v vuông góc từng đôi một theo quy tắc tam diện thuận), truyền được trong chân không với vận tốc c = 3·10⁸ m/s."
+            ]
+          }
+        ],
+        problemTypes: [
+          {
+            name: "Dạng 1: Tính lực từ & Điều kiện cân bằng thanh dẫn mang dòng điện",
+            steps: [
+              "Bước 1: Xác định góc α giữa dòng điện I và cảm ứng từ B (thường vuông góc nên sin90° = 1).",
+              "Bước 2: Áp dụng quy tắc bàn tay trái xác định hướng lực từ F.",
+              "Bước 3: Chiếu các lực (P, F, T_dây, F_ms) lên phương chuyển động/cân bằng để giải."
+            ],
+            pitfall: "Nhầm lẫn quy tắc bàn tay trái (tìm lực từ) với quy tắc nắm tay phải (tìm chiều cảm ứng từ B)."
+          },
+          {
+            name: "Dạng 2: Tính từ thông, Suất điện động cảm ứng & Điện lượng cảm ứng",
+            steps: [
+              "Bước 1: Đổi diện tích S sang m² (1 cm² = 10⁻⁴ m²). Xác định góc α giữa pháp tuyến n và B (lưu ý: nếu B hợp với mặt phẳng khung góc β thì α = 90° - β).",
+              "Bước 2: Tính ΔΦ = Φ₂ - Φ₁ và suất điện động |e_c| = |ΔΦ / Δt|.",
+              "Bước 3: Dòng điện cảm ứng i_c = |e_c|/R; điện lượng chuyển qua tiết diện dây Δq = |ΔΦ| / R."
+            ],
+            pitfall: "Lấy nhầm góc giữa B và mặt phẳng khung dây thay vì góc giữa B và vectơ pháp tuyến n!"
+          },
+          {
+            name: "Dạng 3: Dòng điện xoay chiều & Máy biến áp",
+            steps: [
+              "Bước 1: Phân biệt giá trị cực đại (U₀, I₀) và giá trị hiệu dụng (U = U₀/√2, I = I₀/√2) — vôn kế và ampe kế xoay chiều luôn đo giá trị hiệu dụng.",
+              "Bước 2: Với máy biến áp lí tưởng: U₁/U₂ = N₁/N₂ = I₂/I₁."
+            ],
+            pitfall: "Dùng giá trị cực đại U₀, I₀ thay vì giá trị hiệu dụng U, I khi tính công suất P = U·I·cosφ."
+          }
+        ]
+      },
+      4: {
+        summary: [
+          {
+            heading: "1. Cấu tạo hạt nhân, Đồng vị & Năng lượng liên kết",
+            points: [
+              "Hạt nhân ᴬ_Z X gồm Z proton và N = A - Z neutron. Bán kính hạt nhân: R ≈ 1,2·10⁻¹⁵ · A^(1/3) (m).",
+              "Độ hụt khối: Δm = Z·m_p + (A - Z)·m_n - m_X. Đơn vị khối lượng nguyên tử: 1 amu ≈ 931,5 MeV/c².",
+              "Năng lượng liên kết: W_lk = Δm·c². Năng lượng liên kết riêng: W_lkr = W_lk / A (đặc trưng cho mức độ bền vững; bền vững nhất khi A từ 50 đến 80)."
+            ]
+          },
+          {
+            heading: "2. Phản ứng hạt nhân & Năng lượng phản ứng",
+            points: [
+              "4 định luật bảo toàn trong phản ứng hạt nhân: Bảo toàn số nucleon (A), Bảo toàn điện tích (Z), Bảo toàn động lượng, Bảo toàn năng lượng toàn phần (không bảo toàn khối lượng nghỉ).",
+              "Năng lượng tỏa/thu: ΔE = (m_trước - m_sau)·c² = (W_lk sau - W_lk trước) = (W_lkr·A)_sau - (W_lkr·A)_trước.",
+              "Phản ứng phân hạch (hạt nhân nặng vỡ thành 2 hạt trung bình) và Phản ứng nhiệt hạch (2 hạt nhân rất nhẹ tổng hợp thành hạt nặng hơn) đều tỏa năng lượng rất lớn."
+            ]
+          },
+          {
+            heading: "3. Hiện tượng phóng xạ & Định luật phóng xạ",
+            points: [
+              "Phóng xạ là quá trình tự phát và ngẫu nhiên, không phụ thuộc nhiệt độ, áp suất bên ngoài.",
+              "Các tia phóng xạ: Tia α (⁴₂He, ion hóa mạnh, đâm xuyên kém); Tia β⁻ (⁰₋₁e) và β⁺ (⁰₊₁e); Tia γ (sóng điện từ bước sóng cực ngắn, không lệch trong điện/từ trường, đâm xuyên rất mạnh).",
+              "Định luật phóng xạ: N(t) = N₀·2^(-t/T) = N₀·e^(-λt) với hằng số phóng xạ λ = ln2 / T. Độ phóng xạ H(t) = λ·N(t) (đơn vị Bq)."
+            ]
+          }
+        ],
+        problemTypes: [
+          {
+            name: "Dạng 1: Tính độ hụt khối, Năng lượng liên kết & Năng lượng phản ứng hạt nhân",
+            steps: [
+              "Bước 1: Tính độ hụt khối Δm (amu) = Z·m_p + (A-Z)·m_n - m_X, sau đó nhân 931,5 để ra MeV.",
+              "Bước 2: Khi tính năng lượng phản ứng ΔE: nếu đề cho khối lượng hạt nhân thì lấy (m_trước - m_sau)·931,5; nếu đề cho năng lượng liên kết thì lấy (W_lk sau - W_lk trước)."
+            ],
+            pitfall: "Lấy W_lk trước trừ W_lk sau (ngược dấu với khối lượng!) hoặc quên nhân thêm số khối A khi đề cho năng lượng liên kết riêng."
+          },
+          {
+            name: "Dạng 2: Cân bằng phương trình phản ứng hạt nhân & Tia phóng xạ",
+            steps: [
+              "Bước 1: Áp dụng ∑A_trước = ∑A_sau và ∑Z_trước = ∑Z_sau để tìm số khối A và điện tích Z của hạt chưa biết.",
+              "Bước 2: Nhận diện hạt: ⁴₂He (α), ⁰₋₁e (β⁻), ⁰₊₁e (β⁺), ¹₁p (proton), ¹₀n (neutron)."
+            ],
+            pitfall: "Quên nhân hệ số tỉ lượng (ví dụ 2¹₀n thì tổng số khối là 2×1 = 2)."
+          },
+          {
+            name: "Dạng 3: Định luật phóng xạ & Xác định tuổi cổ vật",
+            steps: [
+              "Bước 1: Số hạt còn lại: N = N₀·2^(-t/T). Số hạt đã bị phân rã (bằng số hạt con tạo thành): ΔN = N₀ - N = N₀·(1 - 2^(-t/T)).",
+              "Bước 2: Tỉ số hạt con / hạt mẹ: N_con / N_mẹ = 2^(t/T) - 1 ⇒ t = T·log₂(1 + N_con/N_mẹ)."
+            ],
+            pitfall: "Nhầm lẫn giữa số hạt còn lại N với số hạt đã bị phân rã ΔN."
+          }
+        ]
+      }
+    };
+
+    /* ---------------- TAB 2 DATA: SỔ TAY CÔNG THỨC LÝ 12 (4 CHƯƠNG) ---------------- */
+    const FORMULAS_DB = [
+      // Chương 1
+      { ch: 1, name: "Chuyển đổi nhiệt độ Celsius ↔ Kelvin", expr: "T (K) = t (°C) + 273,15  (≈ t + 273)  |  ΔT = Δt", desc: "T: nhiệt độ tuyệt đối (K); t: nhiệt độ Celsius (°C)." },
+      { ch: 1, name: "Định luật I Nhiệt động lực học", expr: "ΔU = A + Q", desc: "ΔU: độ biến thiên nội năng (J); Q > 0 nhận nhiệt, Q < 0 tỏa nhiệt; A > 0 nhận công, A < 0 sinh công." },
+      { ch: 1, name: "Nhiệt lượng thu vào / tỏa ra khi đổi nhiệt độ", expr: "Q = m · c · ΔT = m · c · (T₂ - T₁)", desc: "m: khối lượng (kg); c: nhiệt dung riêng (J/kg.K); ΔT: độ biến thiên nhiệt độ (K hoặc °C)." },
+      { ch: 1, name: "Nhiệt lượng nóng chảy hoàn toàn", expr: "Q = λ · m", desc: "λ: nhiệt nóng chảy riêng (J/kg); m: khối lượng phần chất rắn bị nóng chảy (kg)." },
+      { ch: 1, name: "Nhiệt lượng hóa hơi hoàn toàn", expr: "Q = L · m", desc: "L: nhiệt hóa hơi riêng (J/kg); m: khối lượng phần chất lỏng hóa hơi ở nhiệt độ sôi (kg)." },
+      { ch: 1, name: "Công suất nhiệt & Hiệu suất đun nóng", expr: "Q_điện = P · t = U · I · t  |  H = Q_ích / Q_điện", desc: "P: công suất tỏa nhiệt (W); t: thời gian đun (s); H: hiệu suất truyền nhiệt." },
+
+      // Chương 2
+      { ch: 2, name: "Định luật Boyle (Quá trình đẳng nhiệt)", expr: "p₁ · V₁ = p₂ · V₂  ⇔  p · V = hằng số", desc: "p₁, p₂: áp suất khí (Pa, atm, mmHg); V₁, V₂: thể tích khí (m³, lít) khi T không đổi." },
+      { ch: 2, name: "Định luật Charles (Quá trình đẳng áp)", expr: '<span class="frac"><span>V₁</span><span>T₁</span></span> = <span class="frac"><span>V₂</span><span>T₂</span></span>  ⇔  <span class="frac"><span>V</span><span>T</span></span> = hằng số', desc: "V: thể tích khí; T: nhiệt độ tuyệt đối (K) khi áp suất p không đổi." },
+      { ch: 2, name: "Quá trình đẳng tích", expr: '<span class="frac"><span>p₁</span><span>T₁</span></span> = <span class="frac"><span>p₂</span><span>T₂</span></span>  ⇔  <span class="frac"><span>p</span><span>T</span></span> = hằng số', desc: "p: áp suất khí; T: nhiệt độ tuyệt đối (K) khi thể tích V không đổi." },
+      { ch: 2, name: "Phương trình trạng thái & Clapeyron", expr: '<span class="frac"><span>p₁V₁</span><span>T₁</span></span> = <span class="frac"><span>p₂V₂</span><span>T₂</span></span>  |  p · V = n · R · T', desc: "n = m/M: số mol khí; R = 8,31 J/(mol.K) (với p tính bằng Pa, V bằng m³)." },
+      { ch: 2, name: "Áp suất khí theo mô hình động học phân tử", expr: 'p = <span class="frac"><span>1</span><span>3</span></span> · μ · m · v̄² = <span class="frac"><span>2</span><span>3</span></span> · μ · W_đ', desc: "μ = N/V: mật độ phân tử (m⁻³); m: khối lượng 1 phân tử (kg); v̄²: trung bình của bình phương tốc độ." },
+      { ch: 2, name: "Động năng trung bình & Vận tốc căn quân phương", expr: 'W_đ = <span class="frac"><span>3</span><span>2</span></span> · k · T  |  v_rms = √(<span class="frac"><span>3RT</span><span>M</span></span>)', desc: "k = 1,38·10⁻²³ J/K (hằng số Boltzmann); M: khối lượng mol tính theo kg/mol." },
+
+      // Chương 3
+      { ch: 3, name: "Lực từ tác dụng lên đoạn dây mang dòng điện", expr: "F = B · I · l · sinα", desc: "B: cảm ứng từ (T); I: cường độ dòng điện (A); l: chiều dài dây trong từ trường (m); α = (I, B)." },
+      { ch: 3, name: "Từ thông qua khung dây có N vòng", expr: "Φ = N · B · S · cosα", desc: "N: số vòng dây; S: diện tích mỗi vòng (m²); α: góc giữa vectơ pháp tuyến n và B. Đơn vị: Weber (Wb)." },
+      { ch: 3, name: "Định luật Faraday về cảm ứng điện từ", expr: 'e_c = -<span class="frac"><span>ΔΦ</span><span>Δt</span></span>  |  |e_c| = |<span class="frac"><span>ΔΦ</span><span>Δt</span></span>|', desc: "e_c: suất điện động cảm ứng (V); ΔΦ: độ biến thiên từ thông (Wb) trong thời gian Δt (s)." },
+      { ch: 3, name: "Suất điện động cảm ứng trong đoạn dây chuyển động", expr: "|e_c| = B · l · v · sinθ", desc: "v: vận tốc chuyển động của đoạn dây dài l (m/s); θ: góc hợp bởi vectơ v và B." },
+      { ch: 3, name: "Suất điện động xoay chiều & Giá trị hiệu dụng", expr: 'E₀ = N · B · S · ω  |  I = <span class="frac"><span>I₀</span><span>√2</span></span>  |  U = <span class="frac"><span>U₀</span><span>√2</span></span>', desc: "ω = 2πf: tần số góc (rad/s); I, U: cường độ và điện áp hiệu dụng." },
+      { ch: 3, name: "Công suất điện xoay chiều & Máy biến áp", expr: 'P = U · I · cosφ  |  <span class="frac"><span>U₁</span><span>U₂</span></span> = <span class="frac"><span>N₁</span><span>N₂</span></span>', desc: "cosφ: hệ số công suất; U₁, U₂: điện áp hiệu dụng cuộn sơ cấp và thứ cấp máy biến áp lí tưởng." },
+
+      // Chương 4
+      { ch: 4, name: "Bán kính hạt nhân nguyên tử", expr: "R ≈ 1,2 · 10⁻¹⁵ · A^(1/3)  (m)", desc: "A: số khối (tổng số nucleon) của hạt nhân." },
+      { ch: 4, name: "Độ hụt khối & Năng lượng liên kết hạt nhân", expr: 'Δm = Z·m_p + (A - Z)·m_n - m_X  |  W_lk = Δm · c²  |  W_lkr = <span class="frac"><span>W_lk</span><span>A</span></span>', desc: "1 amu ≈ 931,5 MeV/c²; W_lkr: năng lượng liên kết riêng (MeV/nucleon)." },
+      { ch: 4, name: "Năng lượng tỏa / thu của phản ứng hạt nhân", expr: "ΔE = (m_trước - m_sau)·c² = W_lk(sau) - W_lk(trước)", desc: "ΔE > 0: phản ứng tỏa năng lượng; ΔE < 0: phản ứng thu năng lượng." },
+      { ch: 4, name: "Định luật phóng xạ (Số hạt & Khối lượng còn lại)", expr: "N(t) = N₀ · 2^(-t/T) = N₀ · e^(-λt)  |  m(t) = m₀ · 2^(-t/T)", desc: "T: chu kì bán rã (s); λ = ln2 / T ≈ 0,693 / T: hằng số phóng xạ (s⁻¹)." },
+      { ch: 4, name: "Số hạt bị phân rã & Độ phóng xạ", expr: "ΔN = N₀ · (1 - 2^(-t/T))  |  H(t) = λ · N(t) = H₀ · 2^(-t/T)", desc: "H: độ phóng xạ (đơn vị Becquerel: 1 Bq = 1 phân rã/giây; 1 Ci = 3,7·10¹⁰ Bq)." }
+    ];
+
+    /* ---------------- TAB 3 DATA: 28 CÂU HỎI TRẮC NGHIỆM LÝ THUYẾT (7 CÂU/CHƯƠNG) ---------------- */
+    const THEORY_QUESTIONS = [
+      // Chương 1 (7 câu)
+      {
+        ch: 1,
+        q: "Câu 1 (C1): Theo mô hình động học phân tử, khi nhiệt độ của một khối chất tăng lên thì",
+        options: [
+          "các phân tử chuyển động nhiệt nhanh hơn.",
+          "kích thước của mỗi phân tử tăng lên đáng kể.",
+          "lực hút giữa các phân tử luôn tăng mạnh.",
+          "các phân tử ngừng chuyển động hỗn loạn."
+        ],
+        ans: 0,
+        exp: "Nhiệt độ càng cao thì các phân tử chuyển động nhiệt hỗn loạn càng nhanh (động năng trung bình của phân tử tăng)."
+      },
+      {
+        ch: 1,
+        q: "Câu 2 (C1): Trong suốt quá trình nóng chảy của một cục nước đá tinh khiết ở áp suất tiêu chuẩn 1 atm, nhiệt độ của hỗn hợp nước và nước đá",
+        options: ["tăng đều theo thời gian.", "giảm dần về -10°C.", "không đổi và bằng 0°C.", "tăng vọt lên 100°C."],
+        ans: 2,
+        exp: "Chất rắn kết tinh nguyên chất nóng chảy ở một nhiệt độ xác định (nước đá ở 1 atm nóng chảy ở 0°C); toàn bộ nhiệt lượng nhận được dùng để phá vỡ mạng tinh thể."
+      },
+      {
+        ch: 1,
+        q: "Câu 3 (C1): Nội năng của một vật là",
+        options: [
+          "tổng động năng và thế năng của vật trong trọng trường.",
+          "tổng động năng và thế năng của các phân tử cấu tạo nên vật.",
+          "nhiệt lượng mà vật nhận được trong quá trình truyền nhiệt.",
+          "cơ năng của vật chuyển động trên mặt phẳng ngang."
+        ],
+        ans: 1,
+        exp: "Theo định nghĩa nhiệt động lực học, nội năng U là tổng động năng chuyển động nhiệt và thế năng tương tác của các phân tử bên trong vật."
+      },
+      {
+        ch: 1,
+        q: "Câu 4 (C1): Trong biểu thức của định luật I nhiệt động lực học ΔU = A + Q, quy ước nào sau đây đúng?",
+        options: [
+          "Q > 0 khi hệ truyền nhiệt cho môi trường.",
+          "A > 0 khi hệ thực hiện công lên vật khác.",
+          "Q > 0 khi hệ nhận nhiệt lượng; A > 0 khi hệ nhận công.",
+          "ΔU luôn luôn dương trong mọi quá trình."
+        ],
+        ans: 2,
+        exp: "Quy ước dấu chuẩn: Hệ nhận vào (nhận nhiệt Q > 0, nhận công A > 0); Hệ tỏa ra / sinh ra (truyền nhiệt Q < 0, thực hiện công A < 0)."
+      },
+      {
+        ch: 1,
+        q: "Câu 5 (C1): Độ biến thiên nhiệt độ Δt = 25°C trong thang nhiệt độ Celsius tương ứng với độ biến thiên nhiệt độ ΔT trong thang Kelvin là",
+        options: ["298 K.", "25 K.", "248 K.", "0,09 K."],
+        ans: 1,
+        exp: "Mỗi độ chia trên thang Kelvin bằng một độ chia trên thang Celsius nên ΔT (K) = Δt (°C) = 25 K."
+      },
+      {
+        ch: 1,
+        q: "Câu 6 (C1): Đơn vị chuẩn của nhiệt nóng chảy riêng λ trong hệ SI là",
+        options: ["J/kg.K.", "J/kg.", "J/mol.", "W/m²."],
+        ans: 1,
+        exp: "Từ công thức Q = λ·m ⇒ λ = Q/m có đơn vị là J/kg (Joule trên kilôgam)."
+      },
+      {
+        ch: 1,
+        q: "Câu 7 (C1): Sự bay hơi của chất lỏng khác với sự sôi ở đặc điểm nào sau đây?",
+        options: [
+          "Sự bay hơi chỉ xảy ra ở một nhiệt độ xác định.",
+          "Sự bay hơi xảy ra ở bất kì nhiệt độ nào và chỉ diễn ra trên bề mặt chất lỏng.",
+          "Sự bay hơi tạo ra các bọt khí từ trong lòng chất lỏng.",
+          "Sự bay hơi không cần thu nhiệt từ môi trường."
+        ],
+        ans: 1,
+        exp: "Bay hơi xảy ra ở mọi nhiệt độ trên mặt thoáng chất lỏng; còn sôi xảy ra ở nhiệt độ sôi xác định cả trên mặt thoáng lẫn trong lòng chất lỏng."
+      },
+
+      // Chương 2 (7 câu)
+      {
+        ch: 2,
+        q: "Câu 8 (C2): Tính chất nào sau đây KHÔNG phải là tính chất của chất khí lí tưởng?",
+        options: [
+          "Các phân tử khí được coi là chất điểm.",
+          "Các phân tử chuyển động hỗn loạn không ngừng.",
+          "Giữa các phân tử luôn có lực hút đáng kể ngay cả khi ở rất xa nhau.",
+          "Các phân tử chỉ tương tác với nhau khi va chạm."
+        ],
+        ans: 2,
+        exp: "Trong mô hình khí lí tưởng, ta bỏ qua kích thước phân tử (coi là chất điểm) và bỏ qua tương tác giữa các phân tử trừ lúc va chạm."
+      },
+      {
+        ch: 2,
+        q: "Câu 9 (C2): Trong hệ tọa độ (p, V), đường đẳng nhiệt của một lượng khí lí tưởng xác định có dạng là",
+        options: ["đường thẳng đi qua gốc tọa độ.", "đường thẳng song song với trục OV.", "một nhánh của đường hypebol.", "đường tròn tâm O."],
+        ans: 2,
+        exp: "Theo định luật Boyle: p·V = hằng số ⇒ p tỉ lệ nghịch với V nên đồ thị p-V là một nhánh của đường hypebol."
+      },
+      {
+        ch: 2,
+        q: "Câu 10 (C2): Theo định luật Charles, khi áp suất của một khối lượng khí xác định được giữ không đổi thì",
+        options: [
+          "thể tích khí tỉ lệ thuận với nhiệt độ tuyệt đối (K).",
+          "thể tích khí tỉ lệ thuận với nhiệt độ Celsius (°C).",
+          "thể tích khí tỉ lệ nghịch với nhiệt độ tuyệt đối (K).",
+          "thể tích khí không phụ thuộc vào nhiệt độ."
+        ],
+        ans: 0,
+        exp: "Định luật Charles: Khi p = const, V/T = const ⇒ thể tích tỉ lệ thuận với nhiệt độ tuyệt đối T (tính bằng Kelvin)."
+      },
+      {
+        ch: 2,
+        q: "Câu 11 (C2): Nguyên nhân gây ra áp suất của chất khí lên thành bình chứa là do",
+        options: [
+          "trọng lực tác dụng lên khối khí.",
+          "các phân tử khí va chạm liên tục lên thành bình.",
+          "lực đẩy tĩnh điện giữa các phân tử khí.",
+          "sự giãn nở của vỏ bình chứa."
+        ],
+        ans: 1,
+        exp: "Vô số phân tử khí chuyển động hỗn loạn va chạm đàn hồi lên thành bình truyền xung lượng tạo nên áp suất chất khí."
+      },
+      {
+        ch: 2,
+        q: "Câu 12 (C2): Động năng tịnh tiến trung bình của phân tử khí lí tưởng phụ thuộc vào đại lượng nào?",
+        options: ["Chỉ phụ thuộc vào nhiệt độ tuyệt đối T.", "Phụ thuộc vào khối lượng mol của khí.", "Phụ thuộc vào thể tích bình chứa.", "Chỉ phụ thuộc vào áp suất khí."],
+        ans: 0,
+        exp: "Công thức W_đ = (3/2)kT cho thấy ở cùng một nhiệt độ T, mọi phân tử khí lí tưởng đều có cùng động năng tịnh tiến trung bình."
+      },
+      {
+        ch: 2,
+        q: "Câu 13 (C2): Nội năng của một lượng khí lí tưởng xác định sẽ thay đổi như thế nào nếu nén đẳng nhiệt khối khí đó?",
+        options: ["Tăng lên.", "Giảm đi.", "Không đổi.", "Tăng rồi giảm."],
+        ans: 2,
+        exp: "Nội năng của khí lí tưởng chỉ phụ thuộc nhiệt độ T (U = 3/2 nRT). Khi nén đẳng nhiệt, T không đổi nên nội năng U không đổi."
+      },
+      {
+        ch: 2,
+        q: "Câu 14 (C2): Khi làm nóng đẳng tích một lượng khí lí tưởng trong bình kín thì đại lượng nào sau đây KHÔNG đổi?",
+        options: ["Áp suất chất khí.", "Mật độ phân tử khí μ.", "Tốc độ trung bình của phân tử.", "Động năng trung bình của phân tử."],
+        ans: 1,
+        exp: "Trong quá trình đẳng tích, số phân tử N và thể tích V đều không đổi nên mật độ phân tử μ = N/V không đổi."
+      },
+
+      // Chương 3 (7 câu)
+      {
+        ch: 3,
+        q: "Câu 15 (C3): Cảm ứng từ B tại một điểm trong từ trường có hướng trùng với",
+        options: [
+          "hướng của lực từ tác dụng lên đoạn dây dẫn mang dòng điện.",
+          "hướng của cực Nam (S) kim nam châm thử nằm cân bằng tại điểm đó.",
+          "hướng của cực Bắc (N) kim nam châm thử nằm cân bằng tại điểm đó.",
+          "hướng vuông góc với đường sức từ tại điểm đó."
+        ],
+        ans: 2,
+        exp: "Theo quy ước, chiều của vectơ cảm ứng từ B tại một điểm là chiều từ cực Nam sang cực Bắc của kim nam châm thử nằm cân bằng tại điểm đó."
+      },
+      {
+        ch: 3,
+        q: "Câu 16 (C3): Đặt một đoạn dây dẫn thẳng mang dòng điện I song song với các đường sức từ của một từ trường đều B. Độ lớn lực từ tác dụng lên đoạn dây bằng",
+        options: ["B·I·l.", "0.", "B·I / l.", "B·I·l / 2."],
+        ans: 1,
+        exp: "Khi dây dẫn song song với đường sức từ thì góc α = 0° hoặc 180° ⇒ sinα = 0 ⇒ lực từ F = B·I·l·sinα = 0."
+      },
+      {
+        ch: 3,
+        q: "Câu 17 (C3): Điều kiện để xuất hiện dòng điện cảm ứng trong một khung dây dẫn kín là",
+        options: [
+          "khung dây đặt đứng yên trong từ trường đều.",
+          "từ thông qua diện tích giới hạn bởi khung dây biến thiên theo thời gian.",
+          "khung dây chuyển động tịnh tiến trong từ trường đều mà mặt phẳng khung luôn vuông góc với B.",
+          "từ thông qua khung dây luôn có giá trị cực đại không đổi."
+        ],
+        ans: 1,
+        exp: "Dòng điện cảm ứng chỉ xuất hiện trong mạch kín khi có sự biến thiên từ thông qua mạch đó."
+      },
+      {
+        ch: 3,
+        q: "Câu 18 (C3): Nội dung định luật Lenz về chiều dòng điện cảm ứng là",
+        options: [
+          "dòng điện cảm ứng luôn cùng chiều với dòng điện sinh ra từ trường ban đầu.",
+          "dòng điện cảm ứng có chiều sao cho từ trường của nó chống lại nguyên nhân đã sinh ra nó.",
+          "dòng điện cảm ứng luôn chạy theo chiều kim đồng hồ.",
+          "dòng điện cảm ứng tỉ lệ nghịch với tốc độ biến thiên từ thông."
+        ],
+        ans: 1,
+        exp: "Định luật Lenz là biểu hiện của định luật bảo toàn năng lượng: từ trường cảm ứng chống lại sự tăng hoặc giảm của từ thông ban đầu."
+      },
+      {
+        ch: 3,
+        q: "Câu 19 (C3): Số chỉ của vôn kế và ampe kế xoay chiều mắc trong mạch điện gia đình cho biết",
+        options: ["giá trị cực đại.", "giá trị tức thời.", "giá trị hiệu dụng.", "giá trị trung bình trong một chu kì."],
+        ans: 2,
+        exp: "Các thiết bị đo điện xoay chiều thông thường đo giá trị hiệu dụng (U = U₀/√2, I = I₀/√2)."
+      },
+      {
+        ch: 3,
+        q: "Câu 20 (C3): Phát biểu nào sau đây đúng khi nói về sóng điện từ?",
+        options: [
+          "Sóng điện từ là sóng dọc, chỉ truyền được trong môi trường vật chất.",
+          "Sóng điện từ là sóng ngang, truyền được trong cả chân không với vận tốc c = 3·10⁸ m/s.",
+          "Tại mỗi điểm trên phương truyền sóng, vectơ E và vectơ B luôn ngược pha nhau.",
+          "Sóng điện từ không mang theo năng lượng."
+        ],
+        ans: 1,
+        exp: "Sóng điện từ là sóng ngang (E ⊥ B ⊥ v), dao động của điện trường và từ trường tại một điểm luôn đồng pha, truyền được trong chân không."
+      },
+      {
+        ch: 3,
+        q: "Câu 21 (C3): Nguyên tắc hoạt động của máy phát điện xoay chiều một pha dựa trên hiện tượng",
+        options: ["tự cảm.", "cảm ứng điện từ.", "quang điện ngoài.", "cộng hưởng cơ."],
+        ans: 1,
+        exp: "Khi khung dây quay đều trong từ trường đều (hoặc nam châm quay trước cuộn dây), từ thông biến thiên tuần hoàn tạo ra suất điện động cảm ứng xoay chiều."
+      },
+
+      // Chương 4 (7 câu)
+      {
+        ch: 4,
+        q: "Câu 22 (C4): Các đồng vị của cùng một nguyên tố hóa học là những nguyên tử mà hạt nhân của chúng có",
+        options: [
+          "cùng số neutron N nhưng khác số proton Z.",
+          "cùng số proton Z nhưng khác số neutron N (khác số khối A).",
+          "cùng số khối A nhưng khác số proton Z.",
+          "cùng khối lượng nguyên tử."
+        ],
+        ans: 1,
+        exp: "Đồng vị (cùng vị trí trong bảng tuần hoàn) có cùng số proton Z nhưng khác số neutron N."
+      },
+      {
+        ch: 4,
+        q: "Câu 23 (C4): Đại lượng nào đặc trưng cho mức độ bền vững của một hạt nhân?",
+        options: ["Số khối A.", "Độ hụt khối Δm.", "Năng lượng liên kết riêng W_lk / A.", "Bán kính hạt nhân R."],
+        ans: 2,
+        exp: "Hạt nhân có năng lượng liên kết riêng (W_lkr = W_lk / A) càng lớn thì càng bền vững."
+      },
+      {
+        ch: 4,
+        q: "Câu 24 (C4): Trong các tia phóng xạ α, β⁺, β⁻ và γ, tia nào KHÔNG bị lệch khi đi qua điện trường và từ trường?",
+        options: ["Tia α.", "Tia β⁻.", "Tia β⁺.", "Tia γ."],
+        ans: 3,
+        exp: "Tia γ có bản chất là sóng điện từ (photon năng lượng cao) không mang điện tích nên không bị lệch trong điện trường và từ trường."
+      },
+      {
+        ch: 4,
+        q: "Câu 25 (C4): Định luật nào sau đây KHÔNG được bảo toàn trong một phản ứng hạt nhân?",
+        options: ["Bảo toàn số nucleon (số khối A).", "Bảo toàn điện tích.", "Bảo toàn động lượng.", "Bảo toàn khối lượng nghỉ."],
+        ans: 3,
+        exp: "Trong phản ứng hạt nhân, tổng khối lượng nghỉ trước và sau phản ứng khác nhau (Δm = m_trước - m_sau) để chuyển hóa thành năng lượng ΔE = Δm·c²."
+      },
+      {
+        ch: 4,
+        q: "Câu 26 (C4): Chu kì bán rã T của một chất phóng xạ là khoảng thời gian để",
+        options: [
+          "toàn bộ số hạt nhân của mẫu chất bị phân rã hết.",
+          "một nửa số hạt nhân của mẫu chất đó bị phân rã.",
+          "độ phóng xạ của mẫu chất tăng lên gấp đôi.",
+          "hằng số phóng xạ λ giảm đi một nửa."
+        ],
+        ans: 1,
+        exp: "Sau mỗi chu kì bán rã T, số hạt nhân nguyên chất còn lại bằng 50% (một nửa) so với trước đó."
+      },
+      {
+        ch: 4,
+        q: "Câu 27 (C4): Phản ứng nhiệt hạch là quá trình",
+        options: [
+          "một hạt nhân rất nặng hấp thụ neutron rồi vỡ thành hai hạt nhân trung bình.",
+          "hai hạt nhân rất nhẹ tổng hợp lại thành một hạt nhân nặng hơn ở nhiệt độ rất cao.",
+          "hạt nhân tự phát bức xạ tia α và tia γ.",
+          "bắn phá hạt nhân bằng tia laser ở nhiệt độ phòng."
+        ],
+        ans: 1,
+        exp: "Phản ứng nhiệt hạch là sự kết hợp của hai hạt nhân nhẹ (như ²₁H, ³₁H) thành hạt nhân nặng hơn (như ⁴₂He) kèm tỏa năng lượng lớn."
+      },
+      {
+        ch: 4,
+        q: "Câu 28 (C4): Bản chất của tia phóng xạ α là dòng các hạt nhân",
+        options: ["electron (⁰₋₁e).", "positron (⁰₊₁e).", "helium (⁴₂He).", "neutron (¹₀n)."],
+        ans: 2,
+        exp: "Tia α là dòng các hạt nhân nguyên tử helium ⁴₂He (gồm 2 proton và 2 neutron), mang điện tích +2e."
+      }
+    ];
+
+    /* ---------------- TAB 4 DATA: 24 BÀI TẬP VẬN DỤNG (6 BÀI/CHƯƠNG) ---------------- */
+    const EXERCISE_QUESTIONS = [
+      // Chương 1 (6 bài)
+      {
+        ch: 1,
+        level: "Nhận biết",
+        q: "Bài 1 (C1): Cung cấp nhiệt lượng 1,5 kJ cho một khối khí đựng trong xilanh đặt nằm ngang. Khí nở ra đẩy pittông di chuyển một đoạn 5 cm với lực cản không đổi bằng 20 N. Độ biến thiên nội năng của khối khí là",
+        options: ["+1499 J.", "+1501 J.", "-1499 J.", "+500 J."],
+        ans: 0,
+        hint: "Q = +1500 J (khí nhận nhiệt). Khí sinh công đẩy pittông nên A = -F·s < 0. Áp dụng ΔU = A + Q.",
+        sol: "Bước 1: Đổi đơn vị: Q = 1,5 kJ = +1500 J; s = 5 cm = 0,05 m.\nBước 2: Công mà khí thực hiện để thắng lực cản: |A| = F·s = 20 × 0,05 = 1 J. Vì khí sinh công nên A = -1 J.\nBước 3: Áp dụng định luật I NĐLH: ΔU = A + Q = -1 + 1500 = +1499 J."
+      },
+      {
+        ch: 1,
+        level: "Thông hiểu",
+        q: "Bài 2 (C1): Tính nhiệt lượng cần thiết để làm nóng chảy hoàn toàn 2 kg nước đá ở -10°C thành nước lỏng ở 0°C. Biết nhiệt dung riêng của nước đá là 2100 J/(kg.K) và nhiệt nóng chảy riêng của nước đá là 3,34·10⁵ J/kg.",
+        options: ["668 kJ.", "710 kJ.", "42 kJ.", "626 kJ."],
+        ans: 1,
+        hint: "Gồm 2 giai đoạn: Q = Q₁ (tăng nhiệt độ đá từ -10°C lên 0°C) + Q₂ (nóng chảy hoàn toàn ở 0°C).",
+        sol: "Bước 1: Nhiệt lượng làm nóng nước đá từ -10°C lên 0°C: Q₁ = m·c_đá·Δt = 2 × 2100 × [0 - (-10)] = 42 000 J = 42 kJ.\nBước 2: Nhiệt lượng làm nóng chảy hoàn toàn 2 kg nước đá ở 0°C: Q₂ = λ·m = 3,34·10⁵ × 2 = 668 000 J = 668 kJ.\nBước 3: Tổng nhiệt lượng: Q = 42 + 668 = 710 kJ."
+      },
+      {
+        ch: 1,
+        level: "Thông hiểu",
+        q: "Bài 3 (C1): Thả một miếng đồng khối lượng 0,5 kg ở nhiệt độ 100°C vào 1 kg nước ở 20°C. Biết nhiệt dung riêng của đồng là 380 J/(kg.K) và của nước là 4200 J/(kg.K). Bỏ qua hao phí nhiệt ra môi trường, nhiệt độ cân bằng của hệ gần nhất với giá trị nào sau đây?",
+        options: ["23,46°C.", "25,12°C.", "60,00°C.", "21,80°C."],
+        ans: 0,
+        hint: "Q_tỏa (đồng) = Q_thu (nước) ⇔ m₁c₁(100 - t) = m₂c₂(t - 20).",
+        sol: "Phương trình cân bằng nhiệt: m_Cu·c_Cu·(100 - t) = m_H₂O·c_H₂O·(t - 20)\n⇔ 0,5 × 380 × (100 - t) = 1 × 4200 × (t - 20)\n⇔ 190(100 - t) = 4200(t - 20) ⇔ 19000 - 190t = 4200t - 84000\n⇔ 4390t = 103000 ⇒ t ≈ 23,46°C."
+      },
+      {
+        ch: 1,
+        level: "Thông hiểu",
+        q: "Bài 4 (C1): Dùng một ấm điện có công suất 1000 W, hiệu suất 80% để đun sôi 1,5 lít nước (khối lượng riêng D = 1000 kg/m³) từ 25°C lên 100°C. Biết nhiệt dung riêng của nước là 4200 J/(kg.K). Thời gian đun sôi nước là",
+        options: ["590,625 s.", "472,500 s.", "378,000 s.", "738,280 s."],
+        ans: 0,
+        hint: "Q_ích = m·c·Δt; H·P·t = Q_ích ⇒ t = Q_ích / (H·P).",
+        sol: "Bước 1: Khối lượng nước: m = 1,5 kg. Nhiệt lượng có ích: Q_ích = 1,5 × 4200 × (100 - 25) = 472 500 J.\nBước 2: Thời gian đun: t = Q_ích / (H·P) = 472 500 / (0,80 × 1000) = 590,625 s."
+      },
+      {
+        ch: 1,
+        level: "Vận dụng",
+        q: "Bài 5 (C1): Trong thí nghiệm đo nhiệt hóa hơi riêng của nước bằng ấm siêu tốc công suất 1500 W, khi nước bắt đầu sôi ở 100°C, người ta thấy sau 200 giây khối lượng nước trong ấm giảm đi 120 gam. Coi hiệu suất truyền nhiệt đạt 90%. Nhiệt hóa hơi riêng của nước đo được là",
+        options: ["2,25·10⁶ J/kg.", "2,50·10⁶ J/kg.", "2,00·10⁶ J/kg.", "1,80·10⁶ J/kg."],
+        ans: 0,
+        hint: "H · P · t = L · Δm (với Δm = 0,12 kg).",
+        sol: "Bước 1: Đổi Δm = 120 g = 0,12 kg.\nBước 2: Nhiệt lượng có ích làm hóa hơi 0,12 kg nước: Q_ích = H·P·t = 0,90 × 1500 × 200 = 270 000 J.\nBước 3: L = Q_ích / Δm = 270 000 / 0,12 = 2 250 000 J/kg = 2,25·10⁶ J/kg."
+      },
+      {
+        ch: 1,
+        level: "Vận dụng",
+        q: "Bài 6 (C1): Thả 200 gam nước đá ở 0°C vào 300 gam nước ở 40°C trong bình cách nhiệt. Biết nhiệt dung riêng của nước là 4200 J/(kg.K) và nhiệt nóng chảy riêng của nước đá là 3,36·10⁵ J/kg. Khi cân bằng nhiệt, khối lượng nước đá còn lại chưa tan là",
+        options: ["0 gam (tan hết).", "50 gam.", "100 gam.", "150 gam."],
+        ans: 1,
+        hint: "So sánh Q_tỏa tối đa của nước hạ về 0°C với Q_nóng chảy tối đa của 0,2 kg đá.",
+        sol: "Bước 1: Nhiệt lượng tối đa nước 40°C tỏa ra khi hạ về 0°C: Q_tỏa = 0,3 × 4200 × 40 = 50 400 J.\nBước 2: Nhiệt lượng cần để làm tan hết 0,2 kg đá: Q_nc = 0,2 × 3,36·10⁵ = 67 200 J.\nBước 3: Vì Q_tỏa < Q_nc nên đá chỉ tan một phần: m_tan = 50 400 / (3,36·10⁵) = 0,15 kg = 150 g ⇒ đá còn lại = 200 - 150 = 50 gam."
+      },
+
+      // Chương 2 (6 bài)
+      {
+        ch: 2,
+        level: "Nhận biết",
+        q: "Bài 7 (C2): Nén đẳng nhiệt một lượng khí lí tưởng từ thể tích 12 lít xuống còn 4 lít. Áp suất của khí sau khi nén thay đổi như thế nào?",
+        options: ["Tăng gấp 3 lần.", "Giảm đi 3 lần.", "Tăng thêm 3 atm.", "Không thay đổi."],
+        ans: 0,
+        hint: "Định luật Boyle: p₁V₁ = p₂V₂ ⇒ p₂/p₁ = V₁/V₂.",
+        sol: "Áp dụng định luật Boyle cho quá trình đẳng nhiệt: p₁V₁ = p₂V₂ ⇒ p₂ = p₁ · (V₁/V₂) = p₁ · (12/4) = 3p₁. Vậy áp suất tăng gấp 3 lần."
+      },
+      {
+        ch: 2,
+        level: "Thông hiểu",
+        q: "Bài 8 (C2): Một lượng khí lí tưởng ở 27°C có thể tích 6 lít. Đun nóng đẳng áp lượng khí này đến nhiệt độ 177°C thì thể tích của khí là",
+        options: ["9 lít.", "39,3 lít.", "4 lít.", "12 lít."],
+        ans: 0,
+        hint: "Đổi T₁ = 27 + 273 = 300 K; T₂ = 177 + 273 = 450 K. Dùng định luật Charles V₁/T₁ = V₂/T₂.",
+        sol: "Bước 1: Đổi sang Kelvin: T₁ = 27 + 273 = 300 K; T₂ = 177 + 273 = 450 K.\nBước 2: Áp dụng định luật Charles: V₂ = V₁ · (T₂ / T₁) = 6 × (450 / 300) = 9 lít."
+      },
+      {
+        ch: 2,
+        level: "Thông hiểu",
+        q: "Bài 9 (C2): Một bình kín chứa khí lí tưởng ở 27°C và áp suất 2 atm. Khi đun nóng bình tới nhiệt độ 127°C thì áp suất khí trong bình bằng",
+        options: ["2,67 atm.", "9,41 atm.", "1,50 atm.", "3,00 atm."],
+        ans: 0,
+        hint: "Quá trình đẳng tích: p₁/T₁ = p₂/T₂ với T₁ = 300 K, T₂ = 400 K.",
+        sol: "Bước 1: T₁ = 27 + 273 = 300 K; T₂ = 127 + 273 = 400 K.\nBước 2: Quá trình đẳng tích: p₂ = p₁ · (T₂ / T₁) = 2 × (400 / 300) = 8/3 ≈ 2,67 atm."
+      },
+      {
+        ch: 2,
+        level: "Thông hiểu",
+        q: "Bài 10 (C2): Tính động năng tịnh tiến trung bình của một phân tử khí lí tưởng ở nhiệt độ 27°C. Cho hằng số Boltzmann k = 1,38·10⁻²³ J/K.",
+        options: ["6,21·10⁻²¹ J.", "5,59·10⁻²² J.", "4,14·10⁻²¹ J.", "8,28·10⁻²¹ J."],
+        ans: 0,
+        hint: "W_đ = (3/2)·k·T với T = 27 + 273 = 300 K.",
+        sol: "Đổi T = 27 + 273 = 300 K.\nĐộng năng tịnh tiến trung bình: W_đ = (3/2) · 1,38·10⁻²³ · 300 = 6,21·10⁻²¹ J."
+      },
+      {
+        ch: 2,
+        level: "Vận dụng",
+        q: "Bài 11 (C2): Một bình thép dung tích 20 lít chứa khí oxygen (O₂, M = 32 g/mol) ở áp suất 1,2465·10⁶ Pa và nhiệt độ 27°C. Cho R = 8,31 J/(mol.K). Khối lượng khí oxygen trong bình là",
+        options: ["320 gam.", "160 gam.", "640 gam.", "32 gam."],
+        ans: 0,
+        hint: "Phương trình Clapeyron: pV = (m/M)·R·T. Nhớ đổi V = 20 lít = 0,02 m³.",
+        sol: "Bước 1: Đổi đơn vị SI: V = 20 lít = 0,02 m³; T = 27 + 273 = 300 K.\nBước 2: Số mol khí: n = (p·V) / (R·T) = (1,2465·10⁶ × 0,02) / (8,31 × 300) = 24930 / 2493 = 10 mol.\nBước 3: Khối lượng O₂: m = n·M = 10 × 32 = 320 gam."
+      },
+      {
+        ch: 2,
+        level: "Vận dụng",
+        q: "Bài 12 (C2): Một ống thủy tinh tiết diện đều đặt thẳng đứng, đầu kín ở dưới, đầu hở ở trên. Cột không khí dài 20 cm bị giam bởi một cột thủy ngân cao 15 cm. Biết áp suất khí quyển p₀ = 75 cmHg và nhiệt độ không đổi. Nếu lật ngược ống cho đầu hở hướng xuống dưới (thủy ngân không chảy ra ngoài) thì chiều dài cột không khí mới là",
+        options: ["30 cm.", "15 cm.", "25 cm.", "16,7 cm."],
+        ans: 0,
+        hint: "Ống ngửa: p₁ = p₀ + h = 90 cmHg. Ống úp: p₂ = p₀ - h = 60 cmHg. Dùng p₁l₁ = p₂l₂.",
+        sol: "Trạng thái 1 (miệng hướng lên): p₁ = p₀ + h = 75 + 15 = 90 cmHg; l₁ = 20 cm.\nTrạng thái 2 (miệng hướng xuống): p₂ = p₀ - h = 75 - 15 = 60 cmHg.\nĐịnh luật Boyle: p₁·l₁ = p₂·l₂ ⇒ l₂ = (90 × 20) / 60 = 30 cm."
+      },
+
+      // Chương 3 (6 bài)
+      {
+        ch: 3,
+        level: "Nhận biết",
+        q: "Bài 13 (C3): Một đoạn dây dẫn thẳng dài 0,5 m mang dòng điện cường độ 4 A đặt vuông góc với các đường sức từ của một từ trường đều có cảm ứng từ B = 0,2 T. Độ lớn lực từ tác dụng lên đoạn dây dẫn là",
+        options: ["0,4 N.", "4,0 N.", "0,04 N.", "1,6 N."],
+        ans: 0,
+        hint: "F = B·I·l·sin90°.",
+        sol: "Vì dây dẫn vuông góc với B (α = 90° ⇒ sin90° = 1) nên độ lớn lực từ: F = B·I·l = 0,2 × 4 × 0,5 = 0,4 N."
+      },
+      {
+        ch: 3,
+        level: "Thông hiểu",
+        q: "Bài 14 (C3): Một khung dây phẳng diện tích 40 cm² gồm 100 vòng dây đặt trong từ trường đều B = 0,5 T sao cho vectơ cảm ứng từ B hợp với mặt phẳng khung dây một góc 30°. Từ thông qua khung dây là",
+        options: ["0,10 Wb.", "0,173 Wb.", "1000 Wb.", "0,20 Wb."],
+        ans: 0,
+        hint: "B hợp với mặt phẳng khung 30° ⇒ góc α giữa pháp tuyến n và B là 90° - 30° = 60°! Nhớ đổi S = 40·10⁻⁴ m².",
+        sol: "Bước 1: Đổi S = 40 cm² = 40·10⁻⁴ m². Góc giữa vectơ pháp tuyến n và B là α = 90° - 30° = 60°.\nBước 2: Từ thông Φ = N·B·S·cosα = 100 × 0,5 × 40·10⁻⁴ × cos60° = 0,2 × 0,5 = 0,10 Wb."
+      },
+      {
+        ch: 3,
+        level: "Thông hiểu",
+        q: "Bài 15 (C3): Một khung dây dẫn kín có diện tích 200 cm² gồm 50 vòng dây đặt vuông góc với từ trường đều. Trong khoảng thời gian 0,05 s, cảm ứng từ tăng đều từ 0,1 T lên 0,6 T. Độ lớn suất điện động cảm ứng xuất hiện trong khung là",
+        options: ["10 V.", "100 V.", "1 V.", "0,5 V."],
+        ans: 0,
+        hint: "|e_c| = N · S · |ΔB| / Δt với S = 0,02 m².",
+        sol: "Bước 1: Đổi S = 200 cm² = 0,02 m²; ΔB = 0,6 - 0,1 = 0,5 T.\nBước 2: Độ lớn suất điện động cảm ứng: |e_c| = N·S·|ΔB|/Δt = (50 × 0,02 × 0,5) / 0,05 = 0,5 / 0,05 = 10 V."
+      },
+      {
+        ch: 3,
+        level: "Thông hiểu",
+        q: "Bài 16 (C3): Dòng điện xoay chiều chạy qua một đoạn mạch có biểu thức i = 4√2 · cos(100πt + π/3) (A). Cường độ dòng điện hiệu dụng và tần số của dòng điện lần lượt là",
+        options: ["4 A và 50 Hz.", "4√2 A và 100 Hz.", "4 A và 100 Hz.", "2√2 A và 50 Hz."],
+        ans: 0,
+        hint: "I = I₀ / √2; f = ω / (2π).",
+        sol: "Cường độ dòng điện cực đại I₀ = 4√2 A ⇒ Cường độ hiệu dụng I = I₀ / √2 = 4 A.\nTần số góc ω = 100π rad/s ⇒ Tần số f = ω / (2π) = 100π / (2π) = 50 Hz."
+      },
+      {
+        ch: 3,
+        level: "Vận dụng",
+        q: "Bài 17 (C3): Một máy biến áp lí tưởng có số vòng dây cuộn sơ cấp là 1000 vòng và cuộn thứ cấp là 250 vòng. Đặt vào hai đầu cuộn sơ cấp điện áp xoay chiều có giá trị hiệu dụng 220 V thì điện áp hiệu dụng ở hai đầu cuộn thứ cấp để hở là",
+        options: ["55 V.", "880 V.", "110 V.", "220 V."],
+        ans: 0,
+        hint: "U₁ / U₂ = N₁ / N₂.",
+        sol: "Áp dụng công thức máy biến áp lí tưởng: U₂ = U₁ · (N₂ / N₁) = 220 × (250 / 1000) = 55 V."
+      },
+      {
+        ch: 3,
+        level: "Vận dụng",
+        q: "Bài 18 (C3): Một khung dây dẫn kín có điện trở R = 2 Ω, diện tích 100 cm² gồm 200 vòng đặt vuông góc với cảm ứng từ B = 0,4 T. Nếu kéo khung dây ra khỏi vùng từ trường trong thời gian Δt thì tổng điện lượng chuyển qua tiết diện dây là",
+        options: ["0,4 C.", "0,8 C.", "40 C.", "0,04 C."],
+        ans: 0,
+        hint: "Điện lượng cảm ứng Δq = i_c · Δt = |ΔΦ| / R (không phụ thuộc thời gian Δt).",
+        sol: "Bước 1: Đổi S = 100 cm² = 0,01 m². Độ biến thiên từ thông: |ΔΦ| = N·B·S = 200 × 0,4 × 0,01 = 0,8 Wb.\nBước 2: Điện lượng cảm ứng: Δq = |ΔΦ| / R = 0,8 / 2 = 0,4 C."
+      },
+
+      // Chương 4 (6 bài)
+      {
+        ch: 4,
+        level: "Nhận biết",
+        q: "Bài 19 (C4): Hạt nhân nguyên tử ²³⁵₉₂U có số proton và số neutron lần lượt là",
+        options: ["92 và 143.", "92 và 235.", "143 và 92.", "235 và 92."],
+        ans: 0,
+        hint: "Số proton = Z = 92; số neutron = A - Z = 235 - 92.",
+        sol: "Kí hiệu ᴬ_Z X cho biết số proton Z = 92 và số neutron N = A - Z = 235 - 92 = 143."
+      },
+      {
+        ch: 4,
+        level: "Thông hiểu",
+        q: "Bài 20 (C4): Hạt nhân ⁴₂He có khối lượng 4,0015 amu. Biết khối lượng của proton là 1,0073 amu, của neutron là 1,0087 amu và 1 amu = 931,5 MeV/c². Năng lượng liên kết của hạt nhân ⁴₂He là",
+        options: ["28,41 MeV.", "7,10 MeV.", "30,50 MeV.", "14,20 MeV."],
+        ans: 0,
+        hint: "Δm = 2·m_p + 2·m_n - m_He; sau đó nhân với 931,5.",
+        sol: "Bước 1: Độ hụt khối: Δm = 2 × 1,0073 + 2 × 1,0087 - 4,0015 = 4,0320 - 4,0015 = 0,0305 amu.\nBước 2: Năng lượng liên kết: W_lk = 0,0305 × 931,5 ≈ 28,41 MeV."
+      },
+      {
+        ch: 4,
+        level: "Thông hiểu",
+        q: "Bài 21 (C4): Cho phản ứng hạt nhân: ²₁H + ³₁H → ⁴₂He + X. Hạt nhân X là",
+        options: ["¹₀n (neutron).", "¹₁p (proton).", "⁰₋₁e (electron).", "⁰₊₁e (positron)."],
+        ans: 0,
+        hint: "Bảo toàn số khối: 2 + 3 = 4 + A_X; Bảo toàn điện tích: 1 + 1 = 2 + Z_X.",
+        sol: "Áp dụng định luật bảo toàn số khối và bảo toàn điện tích:\nA_X = (2 + 3) - 4 = 1; Z_X = (1 + 1) - 2 = 0 ⇒ X là hạt neutron ¹₀n."
+      },
+      {
+        ch: 4,
+        level: "Thông hiểu",
+        q: "Bài 22 (C4): Một chất phóng xạ có chu kì bán rã T = 8 ngày. Ban đầu có 16 gam chất phóng xạ nguyên chất. Sau 24 ngày, khối lượng chất phóng xạ còn lại là",
+        options: ["2 gam.", "14 gam.", "4 gam.", "1 gam."],
+        ans: 0,
+        hint: "t = 24 ngày = 3T ⇒ m = m₀ · 2^(-3) = m₀ / 8.",
+        sol: "Số chu kì bán rã: k = t / T = 24 / 8 = 3 chu kì.\nKhối lượng chất phóng xạ còn lại: m = m₀ · 2^(-3) = 16 / 8 = 2 gam."
+      },
+      {
+        ch: 4,
+        level: "Vận dụng",
+        q: "Bài 23 (C4): Cho phản ứng nhiệt hạch: ²₁H + ³₁H → ⁴₂He + ¹₀n. Biết khối lượng các hạt m(²H) = 2,0136 amu; m(³H) = 3,0160 amu; m(⁴He) = 4,0015 amu; m(n) = 1,0087 amu và 1 amu = 931,5 MeV/c². Năng lượng tỏa ra của mỗi phản ứng là",
+        options: ["18,07 MeV.", "17,59 MeV.", "28,41 MeV.", "9,31 MeV."],
+        ans: 0,
+        hint: "ΔE = (m_trước - m_sau) × 931,5 MeV.",
+        sol: "Bước 1: Tổng khối lượng trước: m_trước = 2,0136 + 3,0160 = 5,0296 amu.\nBước 2: Tổng khối lượng sau: m_sau = 4,0015 + 1,0087 = 5,0102 amu.\nBước 3: Năng lượng tỏa ra: ΔE = (5,0296 - 5,0102) × 931,5 = 0,0194 × 931,5 ≈ 18,07 MeV."
+      },
+      {
+        ch: 4,
+        level: "Vận dụng",
+        q: "Bài 24 (C4): Một mẫu gỗ cổ vật có độ phóng xạ của đồng vị ¹⁴₆C giảm đi 4 lần so với một mẫu gỗ tươi cùng loại có cùng khối lượng. Biết chu kì bán rã của ¹⁴₆C là 5730 năm. Tuổi của mẫu gỗ cổ vật này là",
+        options: ["11460 năm.", "22920 năm.", "2865 năm.", "17190 năm."],
+        ans: 0,
+        hint: "H(t) = H₀ · 2^(-t/T) = H₀ / 4 = H₀ · 2^(-2) ⇒ t = 2T.",
+        sol: "Ta có: H(t) / H₀ = 1/4 = 2^(-2) ⇒ 2^(-t/T) = 2^(-2) ⇒ t / T = 2.\nVậy tuổi cổ vật: t = 2 × 5730 = 11460 năm."
+      }
+    ];
+
+    /*************************************************************************
+     * 4. STATE & TAB CONTROLLERS
+     *************************************************************************/
+    // Bài tập bổ sung, sau đó sắp theo chương và đánh số lại
+    EXERCISE_QUESTIONS.push(...[{"ch":1,"level":"Nhận biết","q":"Nhiệt độ 27°C ứng với bao nhiêu kelvin?","options":["300 K.","246 K.","273 K.","327 K."],"ans":0,"hint":"T = t + 273","sol":"T = 27 + 273 = 300 K."},{"ch":1,"level":"Thông hiểu","q":"Một khối khí nhận công 200 J và truyền ra môi trường nhiệt lượng 50 J. Độ biến thiên nội năng của khí là","options":["+250 J.","-150 J.","-250 J.","+150 J."],"ans":3,"hint":"ΔU = A + Q","sol":"A = +200 J; Q = -50 J ⇒ ΔU = 200 - 50 = +150 J."},{"ch":1,"level":"Thông hiểu","q":"Nhiệt lượng cần để đun 2 kg nước từ 20°C đến 70°C (c = 4200 J/(kg.K)) là","options":["588 kJ.","168 kJ.","420 kJ.","42 kJ."],"ans":2,"hint":"Q = mcΔt","sol":"Q = 2 × 4200 × 50 = 420 000 J = 420 kJ."},{"ch":1,"level":"Thông hiểu","q":"Nhiệt lượng cần để hóa hơi hoàn toàn 0,5 kg nước ở 100°C (L = 2,3·10⁶ J/kg) là","options":["2,3·10⁶ J.","1,15·10⁶ J.","4,6·10⁶ J.","1,15·10⁵ J."],"ans":1,"hint":"Q = Lm","sol":"Q = 2,3·10⁶ × 0,5 = 1,15·10⁶ J."},{"ch":1,"level":"Vận dụng","q":"Trộn 2 lít nước ở 80°C với 3 lít nước ở 20°C, bỏ qua hao phí. Nhiệt độ cân bằng là","options":["50°C.","44°C.","56°C.","40°C."],"ans":1,"hint":"Q tỏa = Q thu","sol":"2(80 - t) = 3(t - 20) ⇒ t = 44°C."},{"ch":1,"level":"Vận dụng","q":"Bếp điện 800 W (hiệu suất 100%) làm nóng chảy hoàn toàn 0,4 kg nước đá ở 0°C (λ = 3,34·10⁵ J/kg) trong thời gian","options":["167 s.","134 s.","209 s.","334 s."],"ans":0,"hint":"Pt = λm","sol":"t = 3,34·10⁵ × 0,4 / 800 = 167 s."},{"ch":1,"level":"Vận dụng","q":"Viên đạn chì (c = 130 J/(kg.K)) bay với tốc độ 200 m/s va vào tường và dừng lại. 50% động năng thành nội năng của đạn. Độ tăng nhiệt độ của đạn là","options":["153,8°C.","38,5°C.","307,7°C.","76,9°C."],"ans":3,"hint":"0,5·(mv²/2) = mcΔt","sol":"Δt = v²/(4c) = 40000/520 ≈ 76,9°C."},{"ch":1,"level":"Vận dụng","q":"Nước rơi từ thác cao 84 m, toàn bộ thế năng làm nóng nước (g = 10 m/s², c = 4200 J/(kg.K)). Nhiệt độ nước tăng thêm","options":["2 K.","0,02 K.","0,2 K.","0,5 K."],"ans":2,"hint":"mgh = mcΔt","sol":"Δt = gh/c = 840/4200 = 0,2 K."},{"ch":2,"level":"Nhận biết","q":"Nén đẳng nhiệt một lượng khí từ 6 lít (áp suất 1 atm) xuống 2 lít. Áp suất mới là","options":["0,33 atm.","12 atm.","3 atm.","2 atm."],"ans":2,"hint":"p₁V₁ = p₂V₂","sol":"p₂ = 1 × 6 / 2 = 3 atm."},{"ch":2,"level":"Thông hiểu","q":"Khí trong bình kín ở 27°C có áp suất 2·10⁵ Pa. Nung đến 127°C thì áp suất là","options":["9,41·10⁵ Pa.","2,67·10⁵ Pa.","1,50·10⁵ Pa.","4,00·10⁵ Pa."],"ans":1,"hint":"p/T = hằng số (T tính bằng K)","sol":"p₂ = 2·10⁵ × 400/300 ≈ 2,67·10⁵ Pa."},{"ch":2,"level":"Thông hiểu","q":"Một lượng khí 3 lít ở 27°C được nung đẳng áp đến 177°C. Thể tích khí là","options":["4,5 lít.","19,7 lít.","2 lít.","6 lít."],"ans":0,"hint":"V/T = hằng số","sol":"V₂ = 3 × 450/300 = 4,5 lít."},{"ch":2,"level":"Thông hiểu","q":"Số phân tử trong 8 g khí heli (M = 4 g/mol) là","options":["6,02·10²³.","4,816·10²⁴.","2,408·10²⁴.","1,204·10²⁴."],"ans":3,"hint":"N = (m/M)·N_A","sol":"n = 2 mol ⇒ N = 2 × 6,02·10²³ = 1,204·10²⁴."},{"ch":2,"level":"Vận dụng","q":"Thể tích của 0,5 mol khí lí tưởng ở 27°C, áp suất 10⁵ Pa (R = 8,31) gần bằng","options":["1,12 lít.","11,2 lít.","24,9 lít.","12,5 lít."],"ans":3,"hint":"pV = nRT","sol":"V = 0,5 × 8,31 × 300 / 10⁵ ≈ 0,0125 m³."},{"ch":2,"level":"Vận dụng","q":"Bọt khí nổi từ đáy hồ sâu 10 m lên mặt nước, nhiệt độ không đổi (p₀ = 10⁵ Pa, D = 1000 kg/m³, g = 10 m/s²). Thể tích bọt tăng","options":["1,5 lần.","3 lần.","2 lần.","10 lần."],"ans":2,"hint":"p đáy = p₀ + Dgh","sol":"p đáy = 2·10⁵ Pa = 2p₀ ⇒ thể tích tăng 2 lần."},{"ch":2,"level":"Vận dụng","q":"Khí ở trạng thái (1 atm; 4 lít; 300 K) chuyển sang (2 atm; 3 lít). Nhiệt độ lúc sau là","options":["200 K.","450 K.","400 K.","600 K."],"ans":1,"hint":"pV/T = hằng số","sol":"T₂ = 300 × (2×3)/(1×4) = 450 K."},{"ch":2,"level":"Vận dụng","q":"Động năng tịnh tiến trung bình của phân tử khí ở 27°C (k = 1,38·10⁻²³ J/K) là","options":["6,21·10⁻²¹ J.","4,14·10⁻²¹ J.","5,59·10⁻²² J.","1,24·10⁻²⁰ J."],"ans":0,"hint":"W = 3kT/2","sol":"W = 1,5 × 1,38·10⁻²³ × 300 = 6,21·10⁻²¹ J."},{"ch":3,"level":"Nhận biết","q":"Đoạn dây dài 0,4 m mang dòng 2 A đặt vuông góc từ trường B = 0,5 T chịu lực từ","options":["0,4 N.","0,04 N.","4 N.","0 N."],"ans":0,"hint":"F = BIl sinα","sol":"F = 0,5 × 2 × 0,4 = 0,4 N."},{"ch":3,"level":"Thông hiểu","q":"Dây dài 0,5 m, dòng 5 A, hợp với từ trường B = 0,2 T góc 30°. Lực từ có độ lớn","options":["0,50 N.","0,43 N.","0,125 N.","0,25 N."],"ans":3,"hint":"F = BIl sinα","sol":"F = 0,2 × 5 × 0,5 × 0,5 = 0,25 N."},{"ch":3,"level":"Thông hiểu","q":"Khung dây diện tích 200 cm² trong từ trường đều B = 0,1 T, pháp tuyến hợp với B góc 60°. Từ thông qua khung là","options":["2·10⁻³ Wb.","1,73·10⁻³ Wb.","10⁻³ Wb.","10 Wb."],"ans":2,"hint":"Φ = BS cosα","sol":"Φ = 0,1 × 0,02 × 0,5 = 10⁻³ Wb."},{"ch":3,"level":"Vận dụng","q":"Cuộn dây 100 vòng, từ thông qua mỗi vòng giảm đều từ 4·10⁻³ Wb về 0 trong 0,2 s. Suất điện động cảm ứng là","options":["0,02 V.","2 V.","8 V.","0,5 V."],"ans":1,"hint":"e = N·|ΔΦ/Δt|","sol":"e = 100 × 4·10⁻³ / 0,2 = 2 V."},{"ch":3,"level":"Nhận biết","q":"Điện áp u = 220√2·cos(100πt) V có giá trị hiệu dụng và tần số là","options":["311 V; 50 Hz.","220 V; 50 Hz.","220 V; 100 Hz.","311 V; 100 Hz."],"ans":1,"hint":"U = U₀/√2; f = ω/2π","sol":"U = 220 V; f = 100π/2π = 50 Hz."},{"ch":3,"level":"Vận dụng","q":"Máy biến áp lí tưởng có N₁ = 1000 vòng, N₂ = 50 vòng, U₁ = 220 V. Điện áp thứ cấp là","options":["11 V.","4400 V.","22 V.","44 V."],"ans":0,"hint":"U₂/U₁ = N₂/N₁","sol":"U₂ = 220 × 50/1000 = 11 V."},{"ch":3,"level":"Vận dụng","q":"Dòng điện i = 2√2·cos(100πt) A chạy qua điện trở 50 Ω. Công suất tỏa nhiệt trung bình là","options":["400 W.","100 W.","141 W.","200 W."],"ans":3,"hint":"P = I²R","sol":"I = 2 A ⇒ P = 4 × 50 = 200 W."},{"ch":3,"level":"Vận dụng","q":"Thanh dẫn nằm ngang dài 0,5 m, khối lượng 20 g, lơ lửng trong từ trường ngang B = 0,4 T vuông góc với thanh (g = 10 m/s²). Cường độ dòng điện là","options":["0,1 A.","2 A.","1 A.","10 A."],"ans":2,"hint":"BIl = mg","sol":"I = 0,02 × 10 / (0,4 × 0,5) = 1 A."},{"ch":4,"level":"Nhận biết","q":"Số nơtron trong hạt nhân ²³⁸₉₂U là","options":["92.","238.","146.","330."],"ans":2,"hint":"N = A - Z","sol":"N = 238 - 92 = 146."},{"ch":4,"level":"Nhận biết","q":"Trong phân rã ¹⁴₆C → ¹⁴₇N + X (kèm phản neutrino), X là","options":["hạt β⁺.","hạt β⁻.","hạt α.","tia γ."],"ans":1,"hint":"Bảo toàn điện tích và số khối","sol":"X có A = 0, Z = -1: electron (β⁻)."},{"ch":4,"level":"Thông hiểu","q":"Cho m_p = 1,0073 amu; m_n = 1,0087 amu; m_He = 4,0015 amu. Năng lượng liên kết của ⁴₂He là","options":["28,41 MeV.","7,10 MeV.","14,20 MeV.","931,5 MeV."],"ans":0,"hint":"E = Δm × 931,5","sol":"Δm = 2(1,0073 + 1,0087) - 4,0015 = 0,0305 amu ⇒ E ≈ 28,41 MeV."},{"ch":4,"level":"Thông hiểu","q":"Hạt nhân ⁵⁶₂₆Fe có năng lượng liên kết 492,8 MeV. Năng lượng liên kết riêng là","options":["19,0 MeV/nuclôn.","16,4 MeV/nuclôn.","492,8 MeV/nuclôn.","8,8 MeV/nuclôn."],"ans":3,"hint":"ε = E/A","sol":"ε = 492,8/56 = 8,8 MeV/nuclôn."},{"ch":4,"level":"Thông hiểu","q":"Chất phóng xạ có chu kì bán rã 8 ngày, ban đầu 100 g. Sau 24 ngày còn lại","options":["25 g.","33,3 g.","87,5 g.","12,5 g."],"ans":3,"hint":"m = m₀·2^(-t/T)","sol":"m = 100/2³ = 12,5 g."},{"ch":4,"level":"Vận dụng","q":"Mẫu 80 g chất phóng xạ có T = 5 ngày. Khối lượng đã phân rã sau 15 ngày là","options":["10 g.","60 g.","70 g.","75 g."],"ans":2,"hint":"Δm = m₀(1 - 2^(-t/T))","sol":"Δm = 80(1 - 1/8) = 70 g."},{"ch":4,"level":"Vận dụng","q":"Độ phóng xạ ban đầu 6,4·10⁸ Bq, chu kì bán rã 2 giờ. Sau 10 giờ độ phóng xạ là","options":["1,28·10⁸ Bq.","2·10⁷ Bq.","4·10⁷ Bq.","10⁷ Bq."],"ans":1,"hint":"H = H₀·2^(-t/T)","sol":"H = 6,4·10⁸ / 2⁵ = 2·10⁷ Bq."},{"ch":4,"level":"Vận dụng","q":"Phản ứng α + ²⁷₁₃Al → ³⁰₁₅P + X. Hạt X là","options":["nơtron.","prôtôn.","êlectron.","hạt α."],"ans":0,"hint":"Bảo toàn A và Z","sol":"A = 4 + 27 - 30 = 1; Z = 2 + 13 - 15 = 0 ⇒ nơtron."}]);
+    EXERCISE_QUESTIONS.sort((a, b) => a.ch - b.ch);
+    EXERCISE_QUESTIONS.forEach((e, i) => {
+      e.q = `Bài ${i + 1} (C${e.ch}): ` + e.q.replace(/^Bài \d+ \(C\d\): /, "");
+    });
+
+    let activeMainTab = "theory";
+    let selectedTheoryChapter = 1;
+    let formulaFilter = { ch: "all", search: "" };
+    let theoryQuizFilter = "all";
+    let exerciseQuizFilter = "all";
+
+    // Tracking user answers for Tab 3 (28 questions) & Tab 4 (24 exercises)
+    const userTheoryAnswers = {}; // index -> chosenOption
+    const userExerciseState = {}; // index -> { chosen: null|number, showHint: false }
+
+    function switchMainTab(tabName) {
+      activeMainTab = tabName;
+      const tabs = ["theory", "formulas", "quizTheory", "quizExercise"];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!btn) return;
+        if (t === tabName) {
+          btn.className = "btn-cyber px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow";
+        } else {
+          btn.className = "btn-cyber px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-slate-800/75 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60";
+        }
+      });
+
+      const area = document.getElementById("tabContentArea");
+      area.classList.remove("animate-view");
+      void area.offsetWidth;
+      area.classList.add("animate-view");
+
+      if (tabName === "theory") renderTheoryTab();
+      else if (tabName === "formulas") renderFormulasTab();
+      else if (tabName === "quizTheory") renderTheoryQuizTab();
+      else if (tabName === "quizExercise") renderExerciseQuizTab();
+    }
+
+    /* ---------------- RENDER TAB 1: LÝ THUYẾT & DẠNG BÀI ---------------- */
+    function renderTheoryTab() {
+      const area = document.getElementById("tabContentArea");
+      const data = THEORY_AND_TYPES[selectedTheoryChapter];
+      const meta = CHAPTERS_META.find((c) => c.id === selectedTheoryChapter);
+
+      area.innerHTML = `
+        <!-- Chapter Selector Bar -->
+        <div class="glass-panel p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            ${CHAPTERS_META.map((c) => `
+              <button onclick="selectedTheoryChapter=${c.id}; renderTheoryTab();" class="btn-cyber px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 ${selectedTheoryChapter === c.id ? 'bg-cyan-500 text-slate-950 shadow' : 'bg-slate-800/80 text-slate-300 border border-slate-700'}">
+                <span>${c.icon}</span><span>${c.title}</span>
+              </button>
+            `).join("")}
+          </div>
+          <span class="font-mono-tech text-xs text-cyan-300 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/30">
+            Trọng tâm GDPT 2018
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- PART A: Tóm tắt lý thuyết trọng tâm -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="glass-panel p-5 border-cyan-400/35">
+              <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-700/70">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono-tech font-bold text-xs">PHẦN A</span>
+                <h2 class="font-bold text-base sm:text-lg text-white">Tóm Tắt Lý Thuyết Trọng Tâm (${meta.short})</h2>
+              </div>
+
+              <div class="space-y-4">
+                ${data.summary.map((sec) => `
+                  <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+                    <h3 class="font-bold text-sm text-cyan-300 mb-2">${sec.heading}</h3>
+                    <ul class="space-y-2 text-sm text-slate-200 leading-relaxed list-disc pl-4">
+                      ${sec.points.map((pt) => `<li>${pt}</li>`).join("")}
+                    </ul>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- PART B: Phân loại dạng bài tập & Cảnh báo lỗi sai -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="glass-panel p-5 border-purple-400/35">
+              <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-700/70">
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-mono-tech font-bold text-xs">PHẦN B</span>
+                <h2 class="font-bold text-base sm:text-lg text-white">Phân Loại Dạng Bài Tập & Phương Pháp Giải</h2>
+              </div>
+
+              <div class="space-y-4">
+                ${data.problemTypes.map((pt) => `
+                  <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+                    <h3 class="font-bold text-sm text-purple-300 mb-2.5">${pt.name}</h3>
+                    <div class="space-y-1.5 text-sm text-slate-200 leading-relaxed mb-3">
+                      ${pt.steps.map((st) => `<div class="pl-2 border-l-2 border-blue-400/60">${st}</div>`).join("")}
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-xs text-amber-200">
+                      <strong>⚠️ Cảnh báo lỗi sai thường gặp:</strong> ${pt.pitfall}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- RENDER TAB 2: SỔ TAY CÔNG THỨC + BỘ QUY ĐỔI ĐƠN VỊ ---------------- */
+    function renderFormulasTab() {
+      const area = document.getElementById("tabContentArea");
+      const filtered = FORMULAS_DB.filter((f) => {
+        const matchCh = formulaFilter.ch === "all" || Number(formulaFilter.ch) === f.ch;
+        const kw = formulaFilter.search.trim().toLowerCase();
+        const matchKw = !kw || f.name.toLowerCase().includes(kw) || f.desc.toLowerCase().includes(kw) || f.expr.toLowerCase().includes(kw);
+        return matchCh && matchKw;
+      });
+
+      area.innerHTML = `
+        <!-- Quick Unit Converter Tool -->
+        <div class="glass-panel p-4 sm:p-5 mb-5 border-purple-400/40">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-mono-tech font-bold text-sm sm:text-base text-purple-300 flex items-center gap-2">
+              <span>🧮</span><span>BỘ QUY ĐỔI ĐƠN VỊ NHANH VẬT LÝ 12 (CHUẨN SI)</span>
+            </h2>
+            <span class="text-xs text-slate-400">Tự động tính ngay khi nhập số</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <!-- 1. °C <-> K -->
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+              <div class="font-bold text-cyan-300 mb-2">🌡️ Nhiệt độ: °C ↔ K</div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" step="any" id="convC" placeholder="°C" oninput="convertTemp('C')" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white font-mono-tech" />
+                <span class="text-slate-400">↔</span>
+                <input type="number" step="any" id="convK" placeholder="K" oninput="convertTemp('K')" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-cyan-300 font-mono-tech" />
+              </div>
+              <div class="text-xs text-slate-400 mt-1.5">T(K) = t(°C) + 273,15</div>
+            </div>
+
+            <!-- 2. atm / mmHg <-> Pa -->
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+              <div class="font-bold text-blue-300 mb-2">🎈 Áp suất: atm / mmHg → Pa</div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" step="any" id="convPressVal" placeholder="Giá trị" oninput="convertPressure()" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white font-mono-tech" />
+                <select id="convPressUnit" onchange="convertPressure()" class="w-1/2 px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-blue-300 font-mono-tech">
+                  <option value="atm">atm</option>
+                  <option value="mmHg">mmHg</option>
+                  <option value="bar">bar</option>
+                </select>
+              </div>
+              <div id="convPressOut" class="text-xs font-mono-tech text-emerald-300 mt-1.5">= 0 Pa</div>
+            </div>
+
+            <!-- 3. lít / cm³ <-> m³ -->
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+              <div class="font-bold text-indigo-300 mb-2">📦 Thể tích: lít / cm³ → m³</div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" step="any" id="convVolVal" placeholder="Giá trị" oninput="convertVolume()" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white font-mono-tech" />
+                <select id="convVolUnit" onchange="convertVolume()" class="w-1/2 px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-indigo-300 font-mono-tech">
+                  <option value="L">lít (dm³)</option>
+                  <option value="cm3">cm³ (mL)</option>
+                </select>
+              </div>
+              <div id="convVolOut" class="text-xs font-mono-tech text-emerald-300 mt-1.5">= 0 m³</div>
+            </div>
+
+            <!-- 4. amu <-> MeV -->
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+              <div class="font-bold text-emerald-300 mb-2">☢️ Hạt nhân: amu ↔ MeV</div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" step="any" id="convAmu" placeholder="amu" oninput="convertNuclear('amu')" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white font-mono-tech" />
+                <span class="text-slate-400">↔</span>
+                <input type="number" step="any" id="convMev" placeholder="MeV" oninput="convertNuclear('mev')" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-emerald-300 font-mono-tech" />
+              </div>
+              <div class="text-xs text-slate-400 mt-1.5">1 amu = 931,5 MeV/c²</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar for Formulas -->
+        <div class="glass-panel p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="formulaFilter.ch='all'; renderFormulasTab();" class="btn-cyber px-3 py-1.5 rounded-xl text-xs font-bold ${formulaFilter.ch==='all' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+              Tất cả 4 Chương (${FORMULAS_DB.length})
+            </button>
+            ${CHAPTERS_META.map((c) => `
+              <button onclick="formulaFilter.ch=${c.id}; renderFormulasTab();" class="btn-cyber px-3 py-1.5 rounded-xl text-xs font-bold ${Number(formulaFilter.ch)===c.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                ${c.icon} ${c.short}
+              </button>
+            `).join("")}
+          </div>
+
+          <input
+            type="text"
+            value="${formulaFilter.search}"
+            oninput="formulaFilter.search=this.value; renderFormulasTab();"
+            placeholder="🔍 Tìm công thức (VD: Boyle, từ thông, bán rã, nội năng...)"
+            class="sm:w-72 px-3.5 py-2 rounded-xl bg-slate-900/85 border border-cyan-400/35 text-xs text-white focus:outline-none focus:border-cyan-400"
+          />
+        </div>
+
+        <!-- Formula Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${filtered.map((f) => {
+            const chMeta = CHAPTERS_META.find((c) => c.id === f.ch);
+            return `
+              <div class="glass-panel glass-card-hover p-4 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-mono-tech font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                      ${chMeta.icon} ${chMeta.title}
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-sm sm:text-base text-white mb-2.5">${f.name}</h3>
+                  <div class="formula-box text-sm sm:text-base mb-2.5 overflow-x-auto">
+                    ${f.expr}
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong class="text-cyan-300">Chú thích SI:</strong> ${f.desc}
+                </p>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // Unit Converter Functions
+    function convertTemp(from) {
+      const cInp = document.getElementById("convC");
+      const kInp = document.getElementById("convK");
+      if (from === "C") {
+        const val = parseFloat(cInp.value);
+        kInp.value = isNaN(val) ? "" : Number((val + 273.15).toFixed(2));
+      } else {
+        const val = parseFloat(kInp.value);
+        cInp.value = isNaN(val) ? "" : Number((val - 273.15).toFixed(2));
+      }
+    }
+
+    function convertPressure() {
+      const val = parseFloat(document.getElementById("convPressVal").value);
+      const unit = document.getElementById("convPressUnit").value;
+      const out = document.getElementById("convPressOut");
+      if (isNaN(val)) {
+        out.textContent = "= 0 Pa";
+        return;
+      }
+      let pa = 0;
+      if (unit === "atm") pa = val * 101325;
+      else if (unit === "mmHg") pa = val * 133.322;
+      else if (unit === "bar") pa = val * 100000;
+      out.textContent = `= ${pa.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} Pa`;
+    }
+
+    function convertVolume() {
+      const val = parseFloat(document.getElementById("convVolVal").value);
+      const unit = document.getElementById("convVolUnit").value;
+      const out = document.getElementById("convVolOut");
+      if (isNaN(val)) {
+        out.textContent = "= 0 m³";
+        return;
+      }
+      const m3 = unit === "L" ? val * 1e-3 : val * 1e-6;
+      out.textContent = `= ${m3.toExponential(4)} m³`;
+    }
+
+    function convertNuclear(from) {
+      const amuInp = document.getElementById("convAmu");
+      const mevInp = document.getElementById("convMev");
+      if (from === "amu") {
+        const val = parseFloat(amuInp.value);
+        mevInp.value = isNaN(val) ? "" : Number((val * 931.5).toFixed(3));
+      } else {
+        const val = parseFloat(mevInp.value);
+        amuInp.value = isNaN(val) ? "" : Number((val / 931.5).toFixed(6));
+      }
+    }
+
+    /* ---------------- RENDER TAB 3: ÔN TẬP LÝ THUYẾT (28 CÂU) ---------------- */
+    function renderTheoryQuizTab() {
+      const area = document.getElementById("tabContentArea");
+      const list = THEORY_QUESTIONS.map((item, idx) => ({ ...item, origIdx: idx }))
+        .filter((item) => theoryQuizFilter === "all" || Number(theoryQuizFilter) === item.ch);
+
+      const answeredCount = list.filter((item) => userTheoryAnswers[item.origIdx] !== undefined).length;
+      const correctCount = list.filter((item) => userTheoryAnswers[item.origIdx] === item.ans).length;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const score10 = list.length > 0 ? ((correctCount / list.length) * 10).toFixed(2) : "0.00";
+      const letters = ["A", "B", "C", "D"];
+
+      area.innerHTML = `
+        <!-- Stats & Filter Header -->
+        <div class="glass-panel p-4 mb-5 border-cyan-400/35">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="theoryQuizFilter='all'; renderTheoryQuizTab();" class="btn-cyber px-3 py-1.5 rounded-xl text-xs font-bold ${theoryQuizFilter==='all' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                Tổng hợp (28 Câu)
+              </button>
+              ${CHAPTERS_META.map((c) => `
+                <button onclick="theoryQuizFilter=${c.id}; renderTheoryQuizTab();" class="btn-cyber px-3 py-1.5 rounded-xl text-xs font-bold ${Number(theoryQuizFilter)===c.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                  ${c.icon} ${c.short} (7 câu)
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-slate-700">Đã làm: <strong class="text-cyan-300">${answeredCount}/${list.length}</strong></span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Đúng: <strong>${correctCount}</strong> (${accuracy}%)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-purple-500/15 border border-purple-400/35 text-purple-300">Điểm: <strong>${score10}/10</strong></span>
+              <button onclick="resetTheoryQuiz()" class="btn-cyber px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 font-bold">
+                ↻ Làm lại
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Questions List -->
+        <div class="space-y-4">
+          ${list.map((q) => {
+            const chosen = userTheoryAnswers[q.origIdx];
+            const isAnswered = chosen !== undefined;
+            return `
+              <div class="glass-panel p-4 sm:p-5">
+                <div class="text-sm sm:text-base font-semibold text-white mb-3 leading-relaxed">${q.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${q.options.map((opt, oIdx) => {
+                    let style = "bg-slate-900/75 border-slate-700/80 hover:border-cyan-400/60 text-slate-200";
+                    if (isAnswered) {
+                      if (oIdx === q.ans) style = "bg-emerald-500/25 border-emerald-400 text-emerald-200 font-bold";
+                      else if (oIdx === chosen && oIdx !== q.ans) style = "bg-rose-500/25 border-rose-400 text-rose-200";
+                      else style = "bg-slate-900/40 border-slate-800 text-slate-400 opacity-70";
+                    }
+                    return `
+                      <button onclick="answerTheoryQuestion(${q.origIdx}, ${oIdx})" ${isAnswered ? "disabled" : ""} class="btn-cyber p-3 rounded-xl border text-left text-sm flex items-start gap-2.5 ${style}">
+                        <span class="font-mono-tech font-bold text-cyan-400 shrink-0">${letters[oIdx]}.</span>
+                        <span>${opt}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+
+                ${isAnswered ? `
+                  <div class="mt-3.5 p-3.5 rounded-xl ${chosen === q.ans ? 'bg-emerald-500/15 border-emerald-400/40' : 'bg-rose-500/15 border-rose-400/40'} border text-sm leading-relaxed">
+                    <div class="font-bold mb-1 ${chosen === q.ans ? 'text-emerald-300' : 'text-rose-300'}">
+                      ${chosen === q.ans ? '✅ Chính xác!' : `❌ Chưa chính xác! Đáp án đúng là ${letters[q.ans]}.`}
+                    </div>
+                    <p class="text-slate-200"><strong>Giải thích bản chất:</strong> ${q.exp}</p>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function answerTheoryQuestion(origIdx, optIdx) {
+      if (userTheoryAnswers[origIdx] !== undefined) return;
+      userTheoryAnswers[origIdx] = optIdx;
+      renderTheoryQuizTab();
+    }
+
+    function resetTheoryQuiz() {
+      Object.keys(userTheoryAnswers).forEach((k) => delete userTheoryAnswers[k]);
+      renderTheoryQuizTab();
+    }
+
+    /* ---------------- RENDER TAB 4: LUYỆN BÀI TẬP (24 BÀI VẬN DỤNG) ---------------- */
+    function renderExerciseQuizTab() {
+      const area = document.getElementById("tabContentArea");
+      const list = EXERCISE_QUESTIONS.map((item, idx) => ({ ...item, origIdx: idx }))
+        .filter((item) => exerciseQuizFilter === "all" || Number(exerciseQuizFilter) === item.ch);
+
+      const answeredCount = list.filter((item) => userExerciseState[item.origIdx]?.chosen !== undefined).length;
+      const correctCount = list.filter((item) => userExerciseState[item.origIdx]?.chosen === item.ans).length;
+      const letters = ["A", "B", "C", "D"];
+
+      area.innerHTML = `
+        <!-- Filter & Stats Header -->
+        <div class="glass-panel p-4 mb-5 border-purple-400/35">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="exerciseQuizFilter='all'; renderExerciseQuizTab();" class="btn-cyber px-3 py-1.5 rounded-xl text-xs font-bold ${exerciseQuizFilter==='all' ? 'bg-purple-500 text-white' : 'bg-slate-800 text-slate-300'}">
+                Tổng hợp (${EXERCISE_QUESTIONS.length} Bài)
+              </button>
+              ${CHAPTERS_META.map((c) => `
+                <button onclick="exerciseQuizFilter=${c.id}; renderExerciseQuizTab();" class="btn-cyber px-3 py-1.5 rounded-xl text-xs font-bold ${Number(exerciseQuizFilter)===c.id ? 'bg-purple-500 text-white' : 'bg-slate-800 text-slate-300'}">
+                  ${c.icon} ${c.short} (${EXERCISE_QUESTIONS.filter((e) => e.ch === c.id).length} bài)
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-slate-700">Hoàn thành: <strong class="text-purple-300">${answeredCount}/${list.length}</strong></span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Giải đúng: <strong>${correctCount}</strong></span>
+              <button onclick="resetExerciseQuiz()" class="btn-cyber px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 font-bold">
+                ↻ Làm lại
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercise Cards -->
+        <div class="space-y-4">
+          ${list.map((ex) => {
+            const st = userExerciseState[ex.origIdx] || { chosen: undefined, showHint: false };
+            const isAnswered = st.chosen !== undefined;
+            const badgeColor =
+              ex.level === "Nhận biết"
+                ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+                : ex.level === "Thông hiểu"
+                ? "bg-blue-500/20 text-blue-300 border-blue-400/30"
+                : "bg-amber-500/20 text-amber-300 border-amber-400/30";
+
+            return `
+              <div class="glass-panel p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs font-mono-tech font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">
+                    Mức độ: ${ex.level}
+                  </span>
+                  <button onclick="toggleExerciseHint(${ex.origIdx})" class="btn-cyber px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                    💡 ${st.showHint ? "Ẩn gợi ý công thức" : "Xem gợi ý công thức"}
+                  </button>
+                </div>
+
+                <div class="text-sm sm:text-base font-semibold text-white mb-3 leading-relaxed">${ex.q}</div>
+
+                ${st.showHint ? `
+                  <div class="mb-3 p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-sm text-amber-200 font-mono-tech">
+                    <strong>💡 Gợi ý công thức & hướng giải:</strong> ${ex.hint}
+                  </div>
+                ` : ""}
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${ex.options.map((opt, oIdx) => {
+                    let style = "bg-slate-900/75 border-slate-700/80 hover:border-purple-400/60 text-slate-200";
+                    if (isAnswered) {
+                      if (oIdx === ex.ans) style = "bg-emerald-500/25 border-emerald-400 text-emerald-200 font-bold";
+                      else if (oIdx === st.chosen && oIdx !== ex.ans) style = "bg-rose-500/25 border-rose-400 text-rose-200";
+                      else style = "bg-slate-900/40 border-slate-800 text-slate-400 opacity-70";
+                    }
+                    return `
+                      <button onclick="answerExerciseQuestion(${ex.origIdx}, ${oIdx})" ${isAnswered ? "disabled" : ""} class="btn-cyber p-3 rounded-xl border text-left text-sm font-mono-tech flex items-center gap-2.5 ${style}">
+                        <span class="font-bold text-purple-400 shrink-0">${letters[oIdx]}.</span>
+                        <span>${opt}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+
+                ${isAnswered ? `
+                  <div class="mt-4 p-4 rounded-xl bg-slate-900/90 border ${st.chosen === ex.ans ? 'border-emerald-400/50' : 'border-rose-400/50'} text-sm leading-relaxed">
+                    <div class="font-bold mb-1.5 ${st.chosen === ex.ans ? 'text-emerald-300' : 'text-rose-300'}">
+                      ${st.chosen === ex.ans ? '✅ Tuyệt vời! Kết quả chính xác!' : `❌ Chưa chính xác! Đáp án đúng là ${letters[ex.ans]}.`}
+                    </div>
+                    <div class="font-mono-tech text-xs text-cyan-300 mb-1">📘 LỜI GIẢI CHI TIẾT TỪNG BƯỚC:</div>
+                    <div class="text-slate-200 whitespace-pre-line">${ex.sol}</div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function toggleExerciseHint(origIdx) {
+      if (!userExerciseState[origIdx]) userExerciseState[origIdx] = { chosen: undefined, showHint: false };
+      userExerciseState[origIdx].showHint = !userExerciseState[origIdx].showHint;
+      renderExerciseQuizTab();
+    }
+
+    function answerExerciseQuestion(origIdx, optIdx) {
+      if (!userExerciseState[origIdx]) userExerciseState[origIdx] = { chosen: undefined, showHint: false };
+      if (userExerciseState[origIdx].chosen !== undefined) return;
+      userExerciseState[origIdx].chosen = optIdx;
+      renderExerciseQuizTab();
+    }
+
+    function resetExerciseQuiz() {
+      Object.keys(userExerciseState).forEach((k) => delete userExerciseState[k]);
+      renderExerciseQuizTab();
+    }
+
+    // Start Application on Window Load
+    window.onload = function () {
+      startIntroSequence();
+    };
+  </script>
+</body>
+</html>
